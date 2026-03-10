@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrCameraMethods",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrCameraMethods",
+  "parent":{
+    "name":"Camera",
+    "path":"folders/Game/Camera.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

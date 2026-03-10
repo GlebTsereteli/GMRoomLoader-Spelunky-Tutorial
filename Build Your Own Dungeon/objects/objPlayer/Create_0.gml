@@ -1,2 +1,2 @@
 
-moveSpeed = 12;
+moveSpeed = 8;
