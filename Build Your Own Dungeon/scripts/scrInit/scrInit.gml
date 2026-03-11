@@ -8,7 +8,8 @@ function InitGame() {
 	window_center();
 	
 	// initialize room data
-	// ...
+	global.levels = tag_get_asset_ids("Level", asset_room);
+	RoomLoader.DataInitArray(global.levels);
 	
 	// start game
 	randomize();

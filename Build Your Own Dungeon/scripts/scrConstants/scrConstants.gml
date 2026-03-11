@@ -2,4 +2,5 @@
 #macro RESOLUTION_W 640
 #macro RESOLUTION_H 360
 
-#macro ROOM_SIZE 480
+#macro LEVEL_SIZE 480
+#macro LEVEL_TAG "Level"

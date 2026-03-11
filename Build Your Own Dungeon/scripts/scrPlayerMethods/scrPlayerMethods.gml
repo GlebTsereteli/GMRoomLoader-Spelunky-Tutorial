@@ -11,8 +11,6 @@ function PlayerMethods() {
 		move_and_collide(_speedX, _speedY, objWall, moveSpeed);
 	};
 	OpenDoors = function() {
-		static _levels = tag_get_asset_ids("Level", asset_room);
-		
 		for (var _angle = 0; _angle < 360; _angle += 90) {
 			var _doorX = x + lengthdir_x(doorOpenRange, _angle);
 			var _doorY = y + lengthdir_y(doorOpenRange, _angle);
@@ -21,9 +19,9 @@ function PlayerMethods() {
 			if (_door == noone) continue;
 			
 			// load a random room
-			var _room = method_call(choose, _levels);
-			var _roomX = (floor(x / ROOM_SIZE) * ROOM_SIZE) + lengthdir_x(ROOM_SIZE, _angle);
-			var _roomY = (floor(y / ROOM_SIZE) * ROOM_SIZE) + lengthdir_y(ROOM_SIZE, _angle);
+			var _room = method_call(choose, global.levels);
+			var _roomX = (floor(x / LEVEL_SIZE) * LEVEL_SIZE) + lengthdir_x(LEVEL_SIZE, _angle);
+			var _roomY = (floor(y / LEVEL_SIZE) * LEVEL_SIZE) + lengthdir_y(LEVEL_SIZE, _angle);
 			var _payload = RoomLoader.Load(_room, _roomX, _roomY);
 			
 			// destroy neighbor doors
