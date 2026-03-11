@@ -19,13 +19,40 @@ function PlayerMethods() {
 			if (_door == noone) continue;
 			
 			// load a random room
+			var _currentLevel = instance_position(x, y, objLevel);
 			var _room = method_call(choose, global.levels);
-			var _roomX = (floor(x / LEVEL_SIZE) * LEVEL_SIZE) + lengthdir_x(LEVEL_SIZE, _angle);
-			var _roomY = (floor(y / LEVEL_SIZE) * LEVEL_SIZE) + lengthdir_y(LEVEL_SIZE, _angle);
-			var _payload = RoomLoader.Load(_room, _roomX, _roomY);
+			var _roomX = _currentLevel.x;
+			var _roomY = _currentLevel.y;
+			var _snapX = floor(x / LEVEL_SIZE) * LEVEL_SIZE;
+			var _snapY = floor(y / LEVEL_SIZE) * LEVEL_SIZE;
+			
+			switch (_angle) {
+			    case 0: {
+					_roomX += _currentLevel.sprite_width;
+					_roomY = _snapY;
+					break;
+				}
+			    case 90: {
+					_roomX = _snapX;
+					_roomY -= RoomLoader.DataGetHeight(_room);
+					break;
+				}
+			    case 180: {
+					_roomX -= RoomLoader.DataGetWidth(_room);
+					_roomY = _snapY;
+					break;
+				}
+			    case 270: {
+					_roomX = _snapX;
+					_roomY += _currentLevel.sprite_height;
+					break;
+				}
+			}
+			
+			var _level = SpawnLevel(_room, _roomX, _roomY);
 			
 			// destroy neighbor doors
-			array_foreach(_payload.GetInstances(), function(_inst) {
+			array_foreach(_level.payload.GetInstances(), function(_inst) {
 				with (_inst) {
 					if (object_index != objDoor) return;
 					

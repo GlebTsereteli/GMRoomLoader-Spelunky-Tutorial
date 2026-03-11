@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrLevels",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrLevels",
+  "parent":{
+    "name":"Levels",
+    "path":"folders/Game/Levels.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

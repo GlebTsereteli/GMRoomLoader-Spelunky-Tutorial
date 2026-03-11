@@ -46,8 +46,8 @@
   ],
   "name":"rmLevel04",
   "parent":{
-    "name":"Levels",
-    "path":"folders/Game/Levels.yy",
+    "name":"Rooms",
+    "path":"folders/Game/Levels/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{
