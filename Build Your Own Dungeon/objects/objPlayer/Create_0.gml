@@ -1,2 +1,5 @@
 
-moveSpeed = 8;
+PlayerMethods();
+
+moveSpeed = 5;
+doorOpenRange = 32;

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrPlayerMethods",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrPlayerMethods",
+  "parent":{
+    "name":"Player",
+    "path":"folders/Game/Player.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
