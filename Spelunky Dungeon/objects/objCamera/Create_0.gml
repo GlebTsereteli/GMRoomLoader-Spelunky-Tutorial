@@ -4,7 +4,7 @@ view_visible[0] = true;
 view_enabled[0] = true;
 
 // Zoom to fit the larger padded side of the dungeon
-var _pad = TILE_SIZE * 1;
+var _pad = TILE_SIZE * 2;
 var _paddedW = DUNGEON_W + (_pad * 2);
 var _paddedH = DUNGEON_H + (_pad * 2);
 

@@ -10,4 +10,6 @@ pathVisible = true;
 roomNamesVisible = true;
 
 randomize();
+
+CreateBorder();
 Generate();

@@ -1,5 +1,20 @@
 /// @desc Methods
 
+CreateBorder = function() {
+	var _layer = "Walls";
+	
+	// Top and bottom rows
+	for (var _col = 0; _col < DUNGEON_SIZE * ROOM_W_TILES; _col++) {
+	    instance_create_layer(_col * TILE_SIZE, -TILE_SIZE, _layer, objBlock);
+	    instance_create_layer(_col * TILE_SIZE, DUNGEON_SIZE * ROOM_H_WORLD, _layer, objBlock);
+	}
+
+	// Left and right columns + corners
+	for (var _row = -1; _row <= DUNGEON_SIZE * ROOM_H_TILES; _row++) {
+	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBlock);
+	    instance_create_layer(DUNGEON_SIZE * ROOM_W_WORLD, _row * TILE_SIZE, _layer, objBlock);
+	}
+};
 Generate = function() {
 	#region Initialize a 2D grid of room data
 	
