@@ -4,3 +4,8 @@ if (_checker(vk_space)) {
 	Cleanup();
 	Generate();
 }
+
+// Toggle debug visuals
+gridVisible ^= keyboard_check_pressed(ord("1"));
+pathVisible ^= keyboard_check_pressed(ord("2"));
+roomNamesVisible ^= keyboard_check_pressed(ord("3"));

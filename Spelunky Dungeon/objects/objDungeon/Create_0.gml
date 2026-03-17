@@ -5,5 +5,9 @@ rooms = undefined;
 payloads = undefined;
 path = undefined;
 
+gridVisible = true;
+pathVisible = true;
+roomNamesVisible = true;
+
 randomize();
 Generate();
