@@ -26,6 +26,7 @@
     {"$GMFolder":"","%Name":"01. General","folderPath":"folders/03 GMRoomLoader/03. Private/01. General.yy","name":"01. General","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"02. Data","folderPath":"folders/03 GMRoomLoader/03. Private/02. Data.yy","name":"02. Data","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"03. Debug View","folderPath":"folders/03 GMRoomLoader/03. Private/03. Debug View.yy","name":"03. Debug View","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Player","folderPath":"folders/01 Spelunky/Player.yy","name":"Player","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[
     {"link":"io.gamemaker.sdfshaders-1.0.0","name":"io.gamemaker.sdfshaders-1.0.0","path":"io.gamemaker.sdfshaders-1.0.0.yyp",},
@@ -45,6 +46,7 @@
     {"id":{"name":"objBlock","path":"objects/objBlock/objBlock.yy",},},
     {"id":{"name":"objCamera","path":"objects/objCamera/objCamera.yy",},},
     {"id":{"name":"objDungeon","path":"objects/objDungeon/objDungeon.yy",},},
+    {"id":{"name":"objPlayer","path":"objects/objPlayer/objPlayer.yy",},},
     {"id":{"name":"rmGame","path":"rooms/rmGame/rmGame.yy",},},
     {"id":{"name":"rmLR01","path":"rooms/rmLR01/rmLR01.yy",},},
     {"id":{"name":"rmLR02","path":"rooms/rmLR02/rmLR02.yy",},},
@@ -93,6 +95,7 @@
     {"id":{"name":"scrConstants","path":"scripts/scrConstants/scrConstants.yy",},},
     {"id":{"name":"scrUtilityMacros","path":"scripts/scrUtilityMacros/scrUtilityMacros.yy",},},
     {"id":{"name":"sprBlock","path":"sprites/sprBlock/sprBlock.yy",},},
+    {"id":{"name":"sprPlayer","path":"sprites/sprPlayer/sprPlayer.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",

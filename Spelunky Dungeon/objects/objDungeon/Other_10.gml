@@ -16,6 +16,10 @@ CreateBorder = function() {
 	}
 };
 Generate = function() {
+	// First room tracking for spawning the player
+	var _firstRoomCol = undefined;
+	var _firstRoomPayload = undefined;
+	
 	#region Initialize a 2D grid of room data
 	
 	rooms = array_create_ext(DUNGEON_SIZE, function() {
@@ -34,6 +38,7 @@ Generate = function() {
 	
 	// Pick a random column to start from on the first row
 	var _entryCol = irandom(DUNGEON_SIZE - 1);
+	_firstRoomCol = _entryCol;
 	
 	for (var _row = 0; _row < DUNGEON_SIZE; _row++) {
 		var _onFirstRow = (_row == 0);
@@ -82,8 +87,8 @@ Generate = function() {
 			var _room = rooms[_col][_row];
 			
 			// Grab a random room asset
-			var _type = "Room" + _room.type;
-			var _assets = tag_get_asset_ids(_type, asset_room);
+			var _tag = "Room" + _room.type;
+			var _assets = tag_get_asset_ids(_tag, asset_room);
 			_room.asset = method_call(choose, _assets);
 			
 			// Calculate position
@@ -99,7 +104,32 @@ Generate = function() {
 			// Load and store payload to clean up later
 			var _payload = RoomLoader.Load(_room.asset, _x, _y);
 			array_push(payloads, _payload);
+			
+			// Track the first room's payload for spawning the player
+			if ((_row == 0) and (_col == _firstRoomCol)) {
+				_firstRoomPayload = _payload;
+			}
 		}
+	}
+	
+	#endregion
+	#region Spawn player
+	
+	var _blocks = array_shuffle(_firstRoomPayload.GetInstances());
+	
+	for (var _i = 0; _i < array_length(_blocks); _i++) {
+		var _spawned = false;
+		
+		// Spawn on block with nothing above
+		with (_blocks[_i]) {
+			if (place_meeting(x, y - TILE_SIZE, objBlock)) continue;
+			
+			var _x = mean(bbox_left, bbox_right);
+			instance_create_depth(_x, y, 0, objPlayer);
+			_spawned = true;
+		}
+		
+		if (_spawned) break;
 	}
 	
 	#endregion
@@ -108,4 +138,5 @@ Cleanup = function() {
 	array_foreach(payloads, function(_payload) {
 		_payload.Cleanup();
 	});
+	instance_destroy(objPlayer);
 };
