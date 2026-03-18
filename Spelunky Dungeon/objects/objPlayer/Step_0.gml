@@ -20,7 +20,7 @@ repeat (abs(speedX)) {
 		speedX = 0;
 		break;
 	}
-	x += sign(speedX); 
+	x += sign(speedX);
 }
 
 // Vertical collision
@@ -30,4 +30,10 @@ repeat (abs(speedY)) {
 		break;
 	}
 	y += sign(speedY); 
+}
+
+// Debug teleport to mouse
+if (keyboard_check_pressed(ord("T"))) {
+	x = mouse_x;
+	y = mouse_y;
 }

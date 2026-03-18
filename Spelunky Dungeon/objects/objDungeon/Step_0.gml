@@ -1,4 +1,9 @@
 
+// [@TEMP] Toggle fullscreen
+if (keyboard_check_pressed(vk_f11)) {
+	window_set_fullscreen(not window_get_fullscreen());
+}
+
 // Regenerate
 var _checker = keyboard_check(vk_control) ? keyboard_check : keyboard_check_pressed;
 if (_checker(ord("R"))) {
