@@ -4,15 +4,15 @@ CreateBorder = function() {
 	var _layer = "Walls";
 	
 	// Top and bottom rows
-	for (var _col = 0; _col < DUNGEON_SIZE * ROOM_W_TILES; _col++) {
+	for (var _col = 0; _col < DUNGEON_COLS * ROOM_COLS; _col++) {
 	    instance_create_layer(_col * TILE_SIZE, -TILE_SIZE, _layer, objBlock);
-	    instance_create_layer(_col * TILE_SIZE, DUNGEON_SIZE * ROOM_H_WORLD, _layer, objBlock);
+	    instance_create_layer(_col * TILE_SIZE, DUNGEON_H, _layer, objBlock);
 	}
 
 	// Left and right columns + corners
-	for (var _row = -1; _row <= DUNGEON_SIZE * ROOM_H_TILES; _row++) {
+	for (var _row = -1; _row <= DUNGEON_ROWS * ROOM_ROWS; _row++) {
 	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBlock);
-	    instance_create_layer(DUNGEON_SIZE * ROOM_W_WORLD, _row * TILE_SIZE, _layer, objBlock);
+	    instance_create_layer(DUNGEON_W, _row * TILE_SIZE, _layer, objBlock);
 	}
 };
 Generate = function() {
@@ -22,8 +22,8 @@ Generate = function() {
 	
 	#region Initialize a 2D grid of room data
 	
-	rooms = array_create_ext(DUNGEON_SIZE, function() {
-	    return array_create_ext(DUNGEON_SIZE, function() {
+	rooms = array_create_ext(DUNGEON_COLS, function() {
+	    return array_create_ext(DUNGEON_ROWS, function() {
 			return {
 				type: ROOM_SIDE, // Default to Side rooms, off the main path
 				asset: undefined,
@@ -37,15 +37,15 @@ Generate = function() {
 	path = [];
 	
 	// Pick a random column to start from on the first row
-	var _entryCol = irandom(DUNGEON_SIZE - 1);
+	var _entryCol = irandom(DUNGEON_COLS - 1);
 	_firstRoomCol = _entryCol;
 	
-	for (var _row = 0; _row < DUNGEON_SIZE; _row++) {
+	for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 		var _onFirstRow = (_row == 0);
-		var _onLastRow = (_row == DUNGEON_SIZE - 1);
+		var _onLastRow = (_row == DUNGEON_ROWS - 1);
 		
 		// Pick a random column to walk to and drop down from at the end of this row
-		var _exitCol = irandom(DUNGEON_SIZE - 1);
+		var _exitCol = irandom(DUNGEON_COLS - 1);
 		
 		// Walk direction along the row: left or right depending on entry vs exit
 		var _dir = (_exitCol >= _entryCol) ? 1 : -1;
@@ -68,8 +68,8 @@ Generate = function() {
 			
 			// [@TEMP] Add point to debug path
 			array_push(path, {
-				x: (_col * ROOM_W_WORLD) + (ROOM_W_WORLD / 2),
-				y: (_row * ROOM_H_WORLD) + (ROOM_H_WORLD / 2),
+				x: (_col * ROOM_W) + (ROOM_W / 2),
+				y: (_row * ROOM_H) + (ROOM_H / 2),
 			});
 		}
 		
@@ -82,8 +82,8 @@ Generate = function() {
 	
 	payloads = [];
 	
-	for (var _col = 0; _col < DUNGEON_SIZE; _col++) {
-		for (var _row = 0; _row < DUNGEON_SIZE; _row++) {
+	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
+		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 			var _room = rooms[_col][_row];
 			
 			// Grab a random room asset
@@ -92,18 +92,18 @@ Generate = function() {
 			_room.asset = method_call(choose, _assets);
 			
 			// Calculate position
-			var _x = _col * ROOM_W_WORLD;
-			var _y = _row * ROOM_H_WORLD;
+			var _x = _col * ROOM_W;
+			var _y = _row * ROOM_H;
 			
 			// 50% chance to mirror rooms horizontally
 			if (choose(true, false)) {
-				_x += ROOM_W_WORLD;
+				_x += ROOM_W;
 				RoomLoader.Mirror();
 			}
 			
 			// 50% chance to flip LRUD rooms vertically
 			if ((_room.type == ROOM_LRUD) and (choose(true, false))) {
-				_y += ROOM_H_WORLD;
+				_y += ROOM_H;
 				RoomLoader.Flip();
 			}
 			

@@ -2,13 +2,13 @@
 // [@TEMP] Draw grid
 if (gridVisible) {
 	draw_set_color(#DDE3F0);
-	for (var _col = 0; _col <= DUNGEON_SIZE; _col++) {
-	    var _x = _col * ROOM_W_WORLD;
-	    draw_line_width(_x, 0, _x, DUNGEON_SIZE * ROOM_H_WORLD, 4);
+	for (var _col = 0; _col <= DUNGEON_COLS; _col++) {
+	    var _x = _col * ROOM_W;
+	    draw_line_width(_x, 0, _x, DUNGEON_H, 4);
 	}
-	for (var _row = 0; _row <= DUNGEON_SIZE; _row++) {
-	    var _y = _row * ROOM_H_WORLD;
-	    draw_line_width(0, _y, DUNGEON_SIZE * ROOM_W_WORLD, _y, 4);
+	for (var _row = 0; _row <= DUNGEON_ROWS; _row++) {
+	    var _y = _row * ROOM_H;
+	    draw_line_width(0, _y, DUNGEON_W, _y, 4);
 	}
 }
 
@@ -26,10 +26,10 @@ if (pathVisible) {
 // [@TEMP] Draw room names
 if (roomNamesVisible) {
 	draw_set_font(fntGeneral);
-	for (var _col = 0; _col < DUNGEON_SIZE; _col++) {
-	    for (var _row = 0; _row < DUNGEON_SIZE; _row++) {
-	        var _x = (_col * ROOM_W_WORLD) + 16;
-	        var _y = (_row * ROOM_H_WORLD) + 16;
+	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
+	    for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+	        var _x = (_col * ROOM_W) + 16;
+	        var _y = (_row * ROOM_H) + 16;
 	        draw_text(_x, _y, room_get_name(rooms[_col][_row].asset));
 	    }
 	}
