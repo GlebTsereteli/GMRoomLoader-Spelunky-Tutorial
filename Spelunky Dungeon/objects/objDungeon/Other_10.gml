@@ -95,10 +95,16 @@ Generate = function() {
 			var _x = _col * ROOM_W_WORLD;
 			var _y = _row * ROOM_H_WORLD;
 			
-			// 50% chance to mirror room horizontally
+			// 50% chance to mirror rooms horizontally
 			if (choose(true, false)) {
 				_x += ROOM_W_WORLD;
 				RoomLoader.Mirror();
+			}
+			
+			// 50% chance to flip LRUD rooms vertically
+			if ((_room.type == ROOM_LRUD) and (choose(true, false))) {
+				_y += ROOM_H_WORLD;
+				RoomLoader.Flip();
 			}
 			
 			// Load and store payload to clean up later
