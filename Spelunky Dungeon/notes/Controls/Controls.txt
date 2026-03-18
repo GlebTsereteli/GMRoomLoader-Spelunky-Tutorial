@@ -1,0 +1,15 @@
+
+Dungeon
+- [R] Regenerate dungeon once. Hold CTRL+R to regenerate every frame.
+- [1] Toggle debug grid.
+- [2] Toggle debug path.
+- [3] Toggle debug room names.
+- [C] Toggle camera between Dungeon Overview and Player Follow.
+
+Player
+- [A/D] Move left/right.
+- [SPACE]: Jump.
+- [T]: Debug teleport to mouse.
+
+Misc
+- [F11] Toggle fullscreen.
