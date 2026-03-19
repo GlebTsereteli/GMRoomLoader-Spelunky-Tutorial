@@ -16,20 +16,35 @@ CreateBorder = function() {
 	}
 };
 Generate = function() {
-	// First room tracking for spawning the player
-	var _firstRoomCol = undefined;
-	var _firstRoomPayload = undefined;
+	static _GetFreeBlock = function(_blocks) {
+		for (var _i = 0; _i < array_length(_blocks); _i++) {
+			with (_blocks[_i]) {
+				if (not place_meeting(x, y - TILE_SIZE, objBlock)) {
+					return id;
+				}
+			}
+		}
+		return noone;
+	};
+	
+	// Track path rooms for spawning player and exit
+	var _pathRooms = [];
 	
 	#region Initialize a 2D grid of room data
 	
-	rooms = array_create_ext(DUNGEON_COLS, function() {
-	    return array_create_ext(DUNGEON_ROWS, function() {
-			return {
+	rooms = array_create(DUNGEON_COLS);
+	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
+		rooms[_col] = array_create(DUNGEON_ROWS);
+		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+			rooms[_col][_row] = {
 				type: ROOM_SIDE, // Default to Side rooms, off the main path
 				asset: undefined,
+				col: _col,
+				row: _row,
+				payload: undefined,
 			};
-		});
-	});
+		}
+	}
 	
 	#endregion
 	#region Generate main path
@@ -38,7 +53,6 @@ Generate = function() {
 	
 	// Pick a random column to start from on the first row
 	var _entryCol = irandom(DUNGEON_COLS - 1);
-	_firstRoomCol = _entryCol;
 	
 	for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 		var _onFirstRow = (_row == 0);
@@ -64,6 +78,9 @@ Generate = function() {
 				if (_hasCeiling and _hasFloor) type = ROOM_LRUD;
 				else if (_hasFloor) type = ROOM_LRD;
 				else if (_hasCeiling) type = ROOM_LRU;
+				
+				// Track path rooms
+				array_push(_pathRooms, self);
 			}
 			
 			// [@TEMP] Add point to debug path
@@ -95,7 +112,7 @@ Generate = function() {
 			var _x = _col * ROOM_W;
 			var _y = _row * ROOM_H;
 			
-			// 50% chance to mirror rooms horizontally
+			// 50% chance to mirror any room horizontally
 			if (choose(true, false)) {
 				_x += ROOM_W;
 				RoomLoader.Mirror();
@@ -107,42 +124,47 @@ Generate = function() {
 				RoomLoader.Flip();
 			}
 			
-			// Load and store payload to clean up later
-			var _payload = RoomLoader.Load(_room.asset, _x, _y);
-			array_push(payloads, _payload);
-			
-			// Track the first room's payload for spawning the player
-			if ((_row == 0) and (_col == _firstRoomCol)) {
-				_firstRoomPayload = _payload;
-			}
+			// Load room and store payload to clean up later
+			_room.payload = RoomLoader.Load(_room.asset, _x, _y);
 		}
 	}
 	
 	#endregion
 	#region Spawn player
 	
-	var _blocks = array_shuffle(_firstRoomPayload.GetInstances());
+	var _blocks = array_first(_pathRooms).payload.GetInstances();
+	array_shuffle_ext(_blocks);
 	
-	for (var _i = 0; _i < array_length(_blocks); _i++) {
-		var _spawned = false;
-		
-		// Spawn on block with nothing above
-		with (_blocks[_i]) {
-			if (place_meeting(x, y - TILE_SIZE, objBlock)) continue;
-			
-			var _x = mean(bbox_left, bbox_right);
-			instance_create_depth(_x, y, 0, objPlayer);
-			_spawned = true;
-		}
-		
-		if (_spawned) break;
+	with (_GetFreeBlock(_blocks)) {
+		var _x = mean(bbox_left, bbox_right);
+		instance_create_depth(_x, bbox_top, 0, objPlayer);
+	}
+	
+	#endregion
+	#region Spawn exit
+	
+	var _blocks = array_last(_pathRooms).payload.GetInstances();
+	array_sort(_blocks, function(_a, _b) {
+		return sign(_b.y - _a.y);
+	});
+	
+	with (_GetFreeBlock(_blocks)) {
+		var _y = bbox_top - TILE_SIZE;
+		instance_create_depth(bbox_left, _y, 0, objExit);
 	}
 	
 	#endregion
 };
+Regenerate = function() {
+	Cleanup();
+	Generate();
+};
 Cleanup = function() {
-	array_foreach(payloads, function(_payload) {
-		_payload.Cleanup();
-	});
+	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
+		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+			rooms[_col][_row].payload.Cleanup();
+		}
+	}
 	instance_destroy(objPlayer);
+	instance_destroy(objExit);
 };

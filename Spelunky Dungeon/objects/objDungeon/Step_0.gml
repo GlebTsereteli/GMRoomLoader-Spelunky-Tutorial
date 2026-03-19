@@ -7,8 +7,7 @@ if (keyboard_check_pressed(vk_f11)) {
 // Regenerate
 var _checker = keyboard_check(vk_control) ? keyboard_check : keyboard_check_pressed;
 if (_checker(ord("R"))) {
-	Cleanup();
-	Generate();
+	Regenerate();
 }
 
 // Toggle debug visuals
