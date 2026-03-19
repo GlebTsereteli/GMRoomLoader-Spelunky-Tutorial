@@ -2,11 +2,8 @@
 
 MoveAndCollide = function() {
 	// Move horizontally
-	speedX = 0;
 	var _moveInput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
-	if (_moveInput != 0) {
-		speedX = _moveInput * moveSpeed;
-	}
+	speedX = _moveInput * moveSpeed;
 	
 	// Apply gravity, clamp at maximum y speed
 	speedY = min(speedY + grav, speedYMax);

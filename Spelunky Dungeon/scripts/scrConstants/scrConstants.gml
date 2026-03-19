@@ -4,11 +4,13 @@
 #macro RESOLUTION_H 360
 
 // room types
-#macro ROOM_SIDE "Side"
 #macro ROOM_LR "LR"
-#macro ROOM_LRD "LRD"
 #macro ROOM_LRU "LRU"
+#macro ROOM_LRD "LRD"
 #macro ROOM_LRUD "LRUD"
+#macro ROOM_SIDE "Side"
+
+#macro ROOM_TYPES [ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE]
 
 // sizes
 #macro TILE_SIZE 32

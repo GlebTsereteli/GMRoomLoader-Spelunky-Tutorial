@@ -19,6 +19,7 @@
     {"$GMFolder":"","%Name":"03 Left Right Down","folderPath":"folders/01 Spelunky/Dungeon/Rooms/03 Left Right Down.yy","name":"03 Left Right Down","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"04 Left Right Up Down","folderPath":"folders/01 Spelunky/Dungeon/Rooms/04 Left Right Up Down.yy","name":"04 Left Right Up Down","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"05 Side","folderPath":"folders/01 Spelunky/Dungeon/Rooms/05 Side.yy","name":"05 Side","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Exit","folderPath":"folders/01 Spelunky/Exit.yy","name":"Exit","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Player","folderPath":"folders/01 Spelunky/Player.yy","name":"Player","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"02 Utility","folderPath":"folders/02 Utility.yy","name":"02 Utility","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"03 GMRoomLoader","folderPath":"folders/03 GMRoomLoader.yy","name":"03 GMRoomLoader","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -27,7 +28,6 @@
     {"$GMFolder":"","%Name":"01. General","folderPath":"folders/03 GMRoomLoader/03. Private/01. General.yy","name":"01. General","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"02. Data","folderPath":"folders/03 GMRoomLoader/03. Private/02. Data.yy","name":"02. Data","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"03. Debug View","folderPath":"folders/03 GMRoomLoader/03. Private/03. Debug View.yy","name":"03. Debug View","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Exit","folderPath":"folders/01 Spelunky/Exit.yy","name":"Exit","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[
     {"link":"io.gamemaker.sdfshaders-1.0.0","name":"io.gamemaker.sdfshaders-1.0.0","path":"io.gamemaker.sdfshaders-1.0.0.yyp",},

@@ -1,5 +1,5 @@
 
-// [@TEMP] Draw grid
+// Draw grid
 if (gridVisible) {
 	draw_set_color(#DDE3F0);
 	for (var _col = 0; _col <= DUNGEON_COLS; _col++) {
@@ -12,7 +12,7 @@ if (gridVisible) {
 	}
 }
 
-// [@TEMP] Draw path
+// Draw path
 if (pathVisible) {
 	draw_set_color(#F2C200);
 	for (var _i = 0; _i < array_length(path) - 1; _i++) {
@@ -23,7 +23,7 @@ if (pathVisible) {
 	draw_set_color(c_white);
 }
 
-// [@TEMP] Draw room names
+// Draw room names
 if (roomNamesVisible) {
 	draw_set_font(fntGeneral);
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {

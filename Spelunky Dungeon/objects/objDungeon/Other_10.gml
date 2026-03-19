@@ -36,9 +36,10 @@ Generate = function() {
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
 		rooms[_col] = array_create(DUNGEON_ROWS);
 		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+			// Default to Side rooms, off the main path
 			rooms[_col][_row] = {
-				type: ROOM_SIDE, // Default to Side rooms, off the main path
-				asset: undefined,
+				type: ROOM_SIDE, 
+				asset: method_call(choose, assets[$ ROOM_SIDE]),
 				col: _col,
 				row: _row,
 				payload: undefined,
@@ -53,6 +54,9 @@ Generate = function() {
 	
 	// Pick a random column to start from on the first row
 	var _entryCol = irandom(DUNGEON_COLS - 1);
+	
+	// Track the previous room asset used to not repeat the same one twice
+	var _prevAsset = undefined;
 	
 	for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 		var _onFirstRow = (_row == 0);
@@ -79,11 +83,18 @@ Generate = function() {
 				else if (_hasFloor) type = ROOM_LRD;
 				else if (_hasCeiling) type = ROOM_LRU;
 				
+				// Assign unique room asset (don't repeat twice)
+				do {
+					asset = method_call(choose, other.assets[$ type]);
+				}
+				until (asset != _prevAsset)
+				_prevAsset = asset;
+				
 				// Track path rooms
 				array_push(_pathRooms, self);
 			}
 			
-			// [@TEMP] Add point to debug path
+			// Add point to debug path
 			array_push(path, {
 				x: (_col * ROOM_W) + (ROOM_W / 2),
 				y: (_row * ROOM_H) + (ROOM_H / 2),
@@ -97,35 +108,29 @@ Generate = function() {
 	#endregion
 	#region Load rooms using GMRoomLoader
 	
-	payloads = [];
-	
+	var _prevPathAsset = undefined;
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
 		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
-			var _room = rooms[_col][_row];
-			
-			// Grab a random room asset
-			var _tag = "Room" + _room.type;
-			var _assets = tag_get_asset_ids(_tag, asset_room);
-			_room.asset = method_call(choose, _assets);
-			
-			// Calculate position
-			var _x = _col * ROOM_W;
-			var _y = _row * ROOM_H;
-			
-			// 50% chance to mirror any room horizontally
-			if (choose(true, false)) {
-				_x += ROOM_W;
-				RoomLoader.Mirror();
+			with (rooms[_col][_row]) {
+				// Calculate position
+				var _x = _col * ROOM_W;
+				var _y = _row * ROOM_H;
+				
+				// 50% chance to mirror any room horizontally
+				if (choose(true, false)) {
+					_x += ROOM_W;
+					RoomLoader.Mirror();
+				}
+				
+				// 50% chance to flip LRUD rooms vertically
+				if ((type == ROOM_LRUD) and (choose(true, false))) {
+					_y += ROOM_H;
+					RoomLoader.Flip();
+				}
+				
+				// Load room and store payload to clean up later
+				payload = RoomLoader.Load(asset, _x, _y);
 			}
-			
-			// 50% chance to flip LRUD rooms vertically
-			if ((_room.type == ROOM_LRUD) and (choose(true, false))) {
-				_y += ROOM_H;
-				RoomLoader.Flip();
-			}
-			
-			// Load room and store payload to clean up later
-			_room.payload = RoomLoader.Load(_room.asset, _x, _y);
 		}
 	}
 	
