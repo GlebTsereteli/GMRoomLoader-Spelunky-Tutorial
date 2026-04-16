@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"85929eb7-8914-4d78-8719-ed8c1be0c73a","name":"85929eb7-8914-4d78-8719-ed8c1be0c73a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"3146c4d1-91dd-4d6c-88c4-e07bf7356ff0","name":"3146c4d1-91dd-4d6c-88c4-e07bf7356ff0","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":32,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"43ec9d88-c299-433f-b89a-9c8e1e2dac52","blendMode":0,"displayName":"default","isLocked":false,"name":"43ec9d88-c299-433f-b89a-9c8e1e2dac52","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"26e9f511-73c1-4db6-b5d2-f69404088a25","blendMode":0,"displayName":"default","isLocked":false,"name":"26e9f511-73c1-4db6-b5d2-f69404088a25","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sprExit",
   "nineSlice":null,
   "origin":0,
   "parent":{
     "name":"Exit",
-    "path":"folders/01 Spelunky/Exit.yy",
+    "path":"folders/01 Spelunky/Dungeon/Contents/Exit.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"85929eb7-8914-4d78-8719-ed8c1be0c73a","path":"sprites/sprExit/sprExit.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"d864e25d-b9ef-4dfb-b49a-80f5bdb11d73","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"3146c4d1-91dd-4d6c-88c4-e07bf7356ff0","path":"sprites/sprExit/sprExit.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6e0f987e-9b69-458e-8b53-641fce844fc8","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

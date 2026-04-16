@@ -9,13 +9,13 @@ MoveAndCollide = function() {
 	speedY = min(speedY + grav, speedYMax);
 	
 	// Jump
-	if (keyboard_check_pressed(vk_space) and place_meeting(x, y + 1, objBlock)) {
+	if (keyboard_check_pressed(vk_space) and place_meeting(x, y + 1, objParentCollider)) {
 		speedY = -jumpSpeed;
 	}
 	
 	// Horizontal collision
 	repeat (abs(speedX)) {
-	    if (place_meeting(x + sign(speedX), y, objBlock)) {
+	    if (place_meeting(x + sign(speedX), y, objParentCollider)) {
 			speedX = 0;
 			break;
 		}
@@ -24,7 +24,7 @@ MoveAndCollide = function() {
 	
 	// Vertical collision
 	repeat (abs(speedY)) {
-	    if (place_meeting(x, y + sign(speedY), objBlock)) {
+	    if (place_meeting(x, y + sign(speedY), objParentCollider)) {
 			speedY = 0;
 			break;
 		}

@@ -27,7 +27,7 @@
 // 
 // WARNING: Enabling this may cause shared layers from multiple rooms to be unintentionally destroyed 
 // during payload.Cleanup().
-#macro ROOMLOADER_MERGE_LAYERS false
+#macro ROOMLOADER_MERGE_LAYERS true
 
 // Whether loaded tilemaps should be merged into existing tilemaps (true) or not (false).
 // • This triggers if an existing tilemap is present on a layer with the same name as the loaded layer.

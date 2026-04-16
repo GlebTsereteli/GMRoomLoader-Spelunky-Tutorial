@@ -9,3 +9,5 @@ grav = 0.5;
 
 speedX = 0;
 speedY = 0;
+
+coins = 0;

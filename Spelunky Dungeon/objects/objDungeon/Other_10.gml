@@ -1,25 +1,25 @@
 /// @desc Methods
 
 CreateBorder = function() {
-	var _layer = "Walls";
+	var _layer = "Border";
 	
 	// Top and bottom rows
 	for (var _col = 0; _col < DUNGEON_COLS * ROOM_COLS; _col++) {
-	    instance_create_layer(_col * TILE_SIZE, -TILE_SIZE, _layer, objBlock);
-	    instance_create_layer(_col * TILE_SIZE, DUNGEON_H, _layer, objBlock);
+	    instance_create_layer(_col * TILE_SIZE, -TILE_SIZE, _layer, objBorder);
+	    instance_create_layer(_col * TILE_SIZE, DUNGEON_H, _layer, objBorder);
 	}
 
 	// Left and right columns + corners
 	for (var _row = -1; _row <= DUNGEON_ROWS * ROOM_ROWS; _row++) {
-	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBlock);
-	    instance_create_layer(DUNGEON_W, _row * TILE_SIZE, _layer, objBlock);
+	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBorder);
+	    instance_create_layer(DUNGEON_W, _row * TILE_SIZE, _layer, objBorder);
 	}
 };
 Generate = function() {
-	static _GetFreeBlock = function(_blocks) {
-		for (var _i = 0; _i < array_length(_blocks); _i++) {
-			with (_blocks[_i]) {
-				if (not place_meeting(x, y - TILE_SIZE, all)) {
+	static _GetFreeWall = function(_walls) {
+		for (var _i = 0; _i < array_length(_walls); _i++) {
+			with (_walls[_i]) {
+				if (not place_meeting(x, y - 1, other.blockers)) {
 					return id;
 				}
 			}
@@ -27,7 +27,9 @@ Generate = function() {
 		return noone;
 	};
 	
-	// Track path rooms for spawning player and exit
+	CreateBorder();
+	
+	// Track path rooms for spawning player and doors
 	var _pathRooms = [];
 	
 	#region Initialize a 2D grid of room data
@@ -135,37 +137,53 @@ Generate = function() {
 	}
 	
 	#endregion
-	#region Spawn player
+	#region Spawn player & entrance
 	
-	var _blocks = array_first(_pathRooms).payload.GetInstances(objBlock);
-	array_shuffle_ext(_blocks);
+	var _walls = array_first(_pathRooms).payload.GetInstances(objWall);
+	array_shuffle_ext(_walls);
 	
-	with (_GetFreeBlock(_blocks)) {
+	with (_GetFreeWall(_walls)) {
 		var _x = mean(bbox_left, bbox_right);
-		instance_create_depth(_x, bbox_top, 0, objPlayer);
+		instance_create_layer(_x, bbox_top, "Player", objPlayer);
+		
+		var _y = bbox_top - TILE_SIZE;
+		instance_create_layer(bbox_left, _y, "Walls", objEntrance);
 	}
 	
 	#endregion
 	#region Spawn exit
 	
-	var _blocks = array_last(_pathRooms).payload.GetInstances(objBlock);
-	array_sort(_blocks, function(_a, _b) {
+	var _walls = array_last(_pathRooms).payload.GetInstances(objWall);
+	array_sort(_walls, function(_a, _b) {
 		return sign(_b.y - _a.y);
 	});
 	
-	with (_GetFreeBlock(_blocks)) {
+	with (_GetFreeWall(_walls)) {
 		var _y = bbox_top - TILE_SIZE;
-		instance_create_depth(bbox_left, _y, 0, objExit);
+		instance_create_layer(bbox_left, _y, "Walls", objExit);
 	}
 	
 	#endregion
 	#region Keep 25% of possible spikes
 	
-	var _destroyChance = 0.75; // Percentage from 0 to 1
-	with (objSpikes) {
+	var _destroyChance = 0.75; // Percentage from 0 to 1: 75%
+	with (objSpike) {
 		if (random(1) < _destroyChance) {
 			instance_destroy();
 		}
+	}
+	
+	#endregion
+	#region Spawn stars
+	
+	var _spawnChance = 0.1; // Percentage from 0 to 1: 10%
+	with (objWall) {
+		if (random(1) > _spawnChance) continue;
+		if (place_meeting(x, y - 1, other.blockers)) continue;
+		
+		var _x = mean(bbox_left, bbox_right);
+		var _y = y - (TILE_SIZE / 2);
+		instance_create_layer(_x, _y, "Walls", objCoin);
 	}
 	
 	#endregion
@@ -177,9 +195,11 @@ Regenerate = function() {
 Cleanup = function() {
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
 		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
-			rooms[_col][_row].payload.Cleanup();
+			rooms[_col][_row].payload.Cleanup(false);
 		}
 	}
-	instance_destroy(objPlayer);
-	instance_destroy(objExit);
+	
+	array_foreach(spawnables, function(_object) {
+		instance_destroy(_object);
+	});
 };

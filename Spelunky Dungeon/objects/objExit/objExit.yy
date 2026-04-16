@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Exit",
-    "path":"folders/01 Spelunky/Exit.yy",
+    "path":"folders/01 Spelunky/Dungeon/Contents/Exit.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -32,5 +32,8 @@
     "path":"sprites/sprExit/sprExit.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "Spawnable",
+  ],
   "visible":true,
 }

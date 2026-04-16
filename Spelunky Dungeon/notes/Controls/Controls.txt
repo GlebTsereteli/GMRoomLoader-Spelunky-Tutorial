@@ -10,7 +10,7 @@ Player
 - [A/D] Move left/right.
 - [SPACE]: Jump.
 - [T]: Debug teleport to mouse.
-- [E]: Exit (when touching objExit).
+- [E]: Exit (when touching objDoor).
 
 Misc
 - [F11] Toggle fullscreen.
