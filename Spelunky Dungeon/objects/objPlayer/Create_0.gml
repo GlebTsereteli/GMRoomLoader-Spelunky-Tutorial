@@ -2,10 +2,10 @@
 // Initialize methods
 event_user(0);
 
-speedYMax = 10;
+speedYMax = 13;
 moveSpeed = 5;
-jumpSpeed = 8;
-grav = 0.5;
+jumpSpeed = 14;
+grav = 0.75;
 
 speedX = 0;
 speedY = 0;

@@ -38,7 +38,10 @@
     "name":"sprPlayer",
     "path":"sprites/sprPlayer/sprPlayer.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"sprPlayer",
+    "path":"sprites/sprPlayer/sprPlayer.yy",
+  },
   "tags":[
     "Blocker",
     "Spawnable",

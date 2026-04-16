@@ -1,7 +1,7 @@
 
 // game resolution
-#macro RESOLUTION_W 640
-#macro RESOLUTION_H 360
+#macro RESOLUTION_W 1280
+#macro RESOLUTION_H 720
 
 // room types
 #macro ROOM_LR "LR"
@@ -13,7 +13,7 @@
 #macro ROOM_TYPES [ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE]
 
 // sizes
-#macro TILE_SIZE 32
+#macro TILE_SIZE 64
 
 #macro DUNGEON_COLS 4
 #macro DUNGEON_ROWS 4
