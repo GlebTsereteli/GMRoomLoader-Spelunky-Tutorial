@@ -16,10 +16,24 @@ FocusOnDungeon = function() {
 	var _y = -_pad + (_paddedH / 2) - (_camH / 2);
 	camera_set_view_pos(CAM, _x, _y);
 };
-FollowPlayer = function() {
+FollowPlayer = function(_snap = false) {
 	camera_set_view_size(CAM, RESOLUTION_W, RESOLUTION_H);
 	
-	var _x = clamp(objPlayer.x - CAM_HALFW, -TILE_SIZE, DUNGEON_W + TILE_SIZE - CAM_W);
-	var _y = clamp(mean(objPlayer.bbox_top, objPlayer.bbox_bottom) - CAM_HALFH, -TILE_SIZE, DUNGEON_H + TILE_SIZE - CAM_H);
+	// Grab the target player position, clamped inside the dungeon
+	var _targetX = clamp(objPlayer.x - CAM_HALFW, -TILE_SIZE, DUNGEON_W + TILE_SIZE - CAM_W);
+	var _targetY = clamp(mean(objPlayer.bbox_top, objPlayer.bbox_bottom) - CAM_HALFH, -TILE_SIZE, DUNGEON_H + TILE_SIZE - CAM_H);
+	
+	// Lerp towards the target position
+	var _step = max(0.15, _snap);
+	var _x = lerp(CAM_X1, _targetX, _step);
+	var _y = lerp(CAM_Y1, _targetY, _step);
 	camera_set_view_pos(CAM, _x, _y);
+};
+Refresh = function() {
+	if (followingPlayer) {
+		FollowPlayer(true);
+	}
+	else {
+		FocusOnDungeon();
+	}
 };

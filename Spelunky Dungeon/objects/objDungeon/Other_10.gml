@@ -41,7 +41,7 @@ Generate = function() {
 			// Default to Side rooms, off the main path
 			rooms[_col][_row] = {
 				type: ROOM_SIDE, 
-				asset: method_call(choose, assets[$ ROOM_SIDE]),
+				asset: method_call(choose, assets[$ ROOM_SIDE]), // Grab a random side room
 				col: _col,
 				row: _row,
 				payload: undefined,
@@ -81,9 +81,15 @@ Generate = function() {
 			// Pick the room type based on which passages it needs
 			with (rooms[_col][_row]) {
 				type = ROOM_LR;
-				if (_hasCeiling and _hasFloor) type = ROOM_LRUD;
-				else if (_hasFloor) type = ROOM_LRD;
-				else if (_hasCeiling) type = ROOM_LRU;
+				if (_hasCeiling and _hasFloor) {
+					type = ROOM_LRUD;
+				}
+				else if (_hasFloor) {
+					type = ROOM_LRD;
+				}
+				else if (_hasCeiling) {
+					type = ROOM_LRU;
+				}
 				
 				// Assign unique room asset (don't repeat twice)
 				do {
@@ -125,7 +131,7 @@ Generate = function() {
 				}
 				
 				// 50% chance to flip LRUD rooms vertically
-				if ((type == ROOM_LRUD) and (choose(true, false))) {
+				if ((type == ROOM_LRUD) and choose(true, false)) {
 					_y += ROOM_H;
 					RoomLoader.Flip();
 				}
@@ -191,6 +197,7 @@ Generate = function() {
 Regenerate = function() {
 	Cleanup();
 	Generate();
+	objCamera.Refresh();
 };
 Cleanup = function() {
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
