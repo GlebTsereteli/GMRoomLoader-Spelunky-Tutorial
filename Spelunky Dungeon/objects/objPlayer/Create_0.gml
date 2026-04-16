@@ -9,5 +9,6 @@ grav = 0.75;
 
 speedX = 0;
 speedY = 0;
+facing = 1;
 
 coins = 0;
