@@ -1,7 +1,7 @@
 {
   "$GMNotes":"v1",
-  "%Name":"01. GMRoomLoader Info",
-  "name":"01. GMRoomLoader Info",
+  "%Name":"GMRoomLoader Info",
+  "name":"GMRoomLoader Info",
   "parent":{
     "name":"03 GMRoomLoader",
     "path":"folders/03 GMRoomLoader.yy",

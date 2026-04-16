@@ -25,8 +25,8 @@
 // 
 // If false: a new layer is always created, even if a layer with the same name already exists.
 // 
-// WARNING: Enabling this may cause shared layers from multiple rooms to be unintentionally destroyed during
-// payload.Cleanup().
+// WARNING: Enabling this may cause shared layers from multiple rooms to be unintentionally destroyed 
+// during payload.Cleanup().
 #macro ROOMLOADER_MERGE_LAYERS false
 
 // Whether loaded tilemaps should be merged into existing tilemaps (true) or not (false).
@@ -43,21 +43,13 @@
 // e.g. When room switching automatically destroys all instances, layers and assets.
 #macro ROOMLOADER_DELIVER_PAYLOAD true
 
-#endregion
-#region Instances
-
-// Whether to initialize room parameters for loaded instances (true) or not (false).
-// 
-// NOTE: Setting this to false improves Loading performance.
-#macro ROOMLOADER_INSTANCES_USE_ROOM_PARAMS true
-
-// Whether to run Creation Code for loaded instances (true) or not (false).
-// 
-// NOTE: Setting this to false improves Loading performance.
-#macro ROOMLOADER_INSTANCES_RUN_CREATION_CODE true
+// Whether to create empty layers when Loading (true) or skip them (false).
+// If true: empty layers are created. Can be useful for merging future layers with the same name.
+// If false: empty layers are ignored to improve Loading performance.
+#macro ROOMLOADER_LOAD_EMPTY_LAYERS false
 
 #endregion
-#region Other Elements
+#region Elements
 
 // How many steps to pre-update particle systems on load so they don't appear freshly created.
 // 

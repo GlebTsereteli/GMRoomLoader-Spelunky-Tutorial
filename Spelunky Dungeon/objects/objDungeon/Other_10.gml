@@ -19,7 +19,7 @@ Generate = function() {
 	static _GetFreeBlock = function(_blocks) {
 		for (var _i = 0; _i < array_length(_blocks); _i++) {
 			with (_blocks[_i]) {
-				if (not place_meeting(x, y - TILE_SIZE, objBlock)) {
+				if (not place_meeting(x, y - TILE_SIZE, all)) {
 					return id;
 				}
 			}
@@ -137,7 +137,7 @@ Generate = function() {
 	#endregion
 	#region Spawn player
 	
-	var _blocks = array_first(_pathRooms).payload.GetInstances();
+	var _blocks = array_first(_pathRooms).payload.GetInstances(objBlock);
 	array_shuffle_ext(_blocks);
 	
 	with (_GetFreeBlock(_blocks)) {
@@ -148,7 +148,7 @@ Generate = function() {
 	#endregion
 	#region Spawn exit
 	
-	var _blocks = array_last(_pathRooms).payload.GetInstances();
+	var _blocks = array_last(_pathRooms).payload.GetInstances(objBlock);
 	array_sort(_blocks, function(_a, _b) {
 		return sign(_b.y - _a.y);
 	});
@@ -156,6 +156,16 @@ Generate = function() {
 	with (_GetFreeBlock(_blocks)) {
 		var _y = bbox_top - TILE_SIZE;
 		instance_create_depth(bbox_left, _y, 0, objExit);
+	}
+	
+	#endregion
+	#region Keep 25% of possible spikes
+	
+	var _destroyChance = 0.75; // Percentage from 0 to 1
+	with (objSpikes) {
+		if (random(1) < _destroyChance) {
+			instance_destroy();
+		}
 	}
 	
 	#endregion
