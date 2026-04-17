@@ -111,7 +111,6 @@
     {"id":{"name":"RoomLoaderPayload","path":"scripts/RoomLoaderPayload/RoomLoaderPayload.yy",},},
     {"id":{"name":"scrConstants","path":"scripts/scrConstants/scrConstants.yy",},},
     {"id":{"name":"scrUtilityFunctions","path":"scripts/scrUtilityFunctions/scrUtilityFunctions.yy",},},
-    {"id":{"name":"scrUtilityMacros","path":"scripts/scrUtilityMacros/scrUtilityMacros.yy",},},
     {"id":{"name":"sprBackgroundPattern","path":"sprites/sprBackgroundPattern/sprBackgroundPattern.yy",},},
     {"id":{"name":"sprBorder","path":"sprites/sprBorder/sprBorder.yy",},},
     {"id":{"name":"sprCoin","path":"sprites/sprCoin/sprCoin.yy",},},

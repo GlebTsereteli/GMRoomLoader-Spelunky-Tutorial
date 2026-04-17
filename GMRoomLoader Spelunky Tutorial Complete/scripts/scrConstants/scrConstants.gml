@@ -4,11 +4,11 @@
 #macro RESOLUTION_H 720
 
 // room types
-#macro ROOM_LR "LR"
-#macro ROOM_LRU "LRU"
-#macro ROOM_LRD "LRD"
-#macro ROOM_LRUD "LRUD"
-#macro ROOM_SIDE "Side"
+#macro ROOM_LR "LR" // Left Right, on the main path
+#macro ROOM_LRU "LRU" // Left Right Up, on the main path
+#macro ROOM_LRD "LRD" // Left Righ Down, on the main path
+#macro ROOM_LRUD "LRUD" // Left Right Up Down, on the main path
+#macro ROOM_SIDE "Side" // Side, off the main path
 
 #macro ROOM_TYPES [ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE]
 

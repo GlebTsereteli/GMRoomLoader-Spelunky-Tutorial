@@ -10,7 +10,7 @@ event_user(0);
 // Configuration
 cols = 4;
 rows = 4;
-coinChance = 15; // Percentage from 0 to 100
+coinChance = 20; // Percentage from 0 to 100
 spikeChance = 30; // Percentage from 0 to 100
 
 width = undefined; // Dungeon width in pixels
