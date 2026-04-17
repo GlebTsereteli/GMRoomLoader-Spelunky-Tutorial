@@ -1,4 +1,4 @@
-/// @desc Collect stars
+/// @desc Collect coins
 
 coins++;
 instance_destroy(other);

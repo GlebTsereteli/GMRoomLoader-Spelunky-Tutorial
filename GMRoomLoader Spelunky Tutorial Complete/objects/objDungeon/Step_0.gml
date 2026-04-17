@@ -1,3 +1,4 @@
+/// @desc Generation & debug controls
 
 // Toggle fullscreen
 if (keyboard_check_pressed(vk_f11)) {

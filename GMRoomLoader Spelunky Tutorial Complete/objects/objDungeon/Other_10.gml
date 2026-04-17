@@ -1,6 +1,22 @@
 /// @desc Methods
 
-CreateBorder = function() {
+Generate = function() {
+	static _GetFreeWall = function(_walls) {
+		for (var _i = 0; _i < array_length(_walls); _i++) {
+			with (_walls[_i]) {
+				if (not place_meeting(x, y - 1, other.blockers)) {
+					return id;
+				}
+			}
+		}
+		return noone;
+	};
+	
+	// Track path rooms for spawning player and doors
+	var _pathRooms = [];
+	
+	#region Create border around the dungeon
+	
 	var _layer = "Border";
 	
 	// Top and bottom rows
@@ -14,24 +30,8 @@ CreateBorder = function() {
 	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBorder);
 	    instance_create_layer(DUNGEON_W, _row * TILE_SIZE, _layer, objBorder);
 	}
-};
-Generate = function() {
-	static _GetFreeWall = function(_walls) {
-		for (var _i = 0; _i < array_length(_walls); _i++) {
-			with (_walls[_i]) {
-				if (not place_meeting(x, y - 1, other.blockers)) {
-					return id;
-				}
-			}
-		}
-		return noone;
-	};
 	
-	CreateBorder();
-	
-	// Track path rooms for spawning player and doors
-	var _pathRooms = [];
-	
+	#endregion
 	#region Initialize a 2D grid of room data
 	
 	rooms = array_create(DUNGEON_COLS);
@@ -170,9 +170,9 @@ Generate = function() {
 	}
 	
 	#endregion
-	#region Keep 25% of possible spikes
+	#region Keep 30% of possible spikes
 	
-	var _destroyChance = 0.75; // Percentage from 0 to 1: 75%
+	var _destroyChance = 0.7; // Percentage from 0 to 1: 70%
 	with (objSpike) {
 		if (random(1) < _destroyChance) {
 			instance_destroy();
@@ -180,9 +180,9 @@ Generate = function() {
 	}
 	
 	#endregion
-	#region Spawn stars
+	#region Spawn coins
 	
-	var _spawnChance = 0.1; // Percentage from 0 to 1: 10%
+	var _spawnChance = 0.15; // Percentage from 0 to 1: 15%
 	with (objWall) {
 		if (random(1) > _spawnChance) continue;
 		if (place_meeting(x, y - 1, other.blockers)) continue;
@@ -200,12 +200,14 @@ Regenerate = function() {
 	objCamera.Refresh();
 };
 Cleanup = function() {
+	// Clean up loaded rooms without destroying shared layers
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
 		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 			rooms[_col][_row].payload.Cleanup(false);
 		}
 	}
 	
+	// Destroy spawnables
 	array_foreach(spawnables, function(_object) {
 		instance_destroy(_object);
 	});

@@ -1,3 +1,4 @@
+/// @desc Initialize
 
 // Initialize methods
 event_user(0); 
@@ -8,4 +9,5 @@ view_enabled[0] = true;
 
 followingPlayer = false;
 
+// Start by focusing on the dungeon
 FocusOnDungeon();

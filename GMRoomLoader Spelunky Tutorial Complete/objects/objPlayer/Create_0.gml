@@ -1,3 +1,4 @@
+/// @desc Initialize
 
 // Movement
 moveSpeed = 5;
