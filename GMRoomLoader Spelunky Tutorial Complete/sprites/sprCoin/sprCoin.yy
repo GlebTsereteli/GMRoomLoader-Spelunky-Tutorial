@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"sprCoin",
   "bboxMode":0,
-  "bbox_bottom":51,
+  "bbox_bottom":52,
   "bbox_left":13,
   "bbox_right":50,
   "bbox_top":12,
@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"89212374-3445-451d-a70c-3b0ddeea8e0f","name":"89212374-3445-451d-a70c-3b0ddeea8e0f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"8b6c9250-6002-42b6-aca8-e3c39f61a38a","name":"8b6c9250-6002-42b6-aca8-e3c39f61a38a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":64,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"2bace9f5-cf8b-4cee-b401-ce9591f0c5b4","blendMode":0,"displayName":"default","isLocked":false,"name":"2bace9f5-cf8b-4cee-b401-ce9591f0c5b4","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"a8c8f868-c2a8-47eb-87aa-0c08a38009f6","blendMode":0,"displayName":"default","isLocked":false,"name":"a8c8f868-c2a8-47eb-87aa-0c08a38009f6","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sprCoin",
   "nineSlice":null,
   "origin":4,
   "parent":{
     "name":"Coin",
-    "path":"folders/01 Game/Dungeon/Contents/Coin.yy",
+    "path":"folders/Game/Dungeon/Contents/Coin.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"89212374-3445-451d-a70c-3b0ddeea8e0f","path":"sprites/sprCoin/sprCoin.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"eec09b34-65d1-4173-b3fa-826def729e97","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8b6c9250-6002-42b6-aca8-e3c39f61a38a","path":"sprites/sprCoin/sprCoin.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"47ecd94e-ddca-4d98-8125-53deb5366807","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -79,12 +79,12 @@
     "yorigin":32,
   },
   "swatchColours":null,
-  "swfPrecision":0.5,
+  "swfPrecision":0.050000012,
   "textureGroupId":{
     "name":"Default",
     "path":"texturegroups/Default",
   },
-  "type":0,
+  "type":3,
   "VTile":false,
   "width":64,
 }

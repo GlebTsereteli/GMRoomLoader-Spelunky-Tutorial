@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Border",
-    "path":"folders/01 Game/Dungeon/Contents/Colliders/Border.yy",
+    "path":"folders/Game/Dungeon/Contents/Colliders/Border.yy",
   },
   "parentObjectId":{
     "name":"objParentCollider",

@@ -10,15 +10,11 @@ var _spriteW = sprite_get_width(_sprite);
 var _spriteH = sprite_get_height(_sprite);
 draw_sprite(_sprite, 0, _x, _y);
 
-// Text. Vertically center against the sprite's midpoint, then restore the default alignment
-var _gap = 8;
-var _text = string(coins);
+// Coin count to the right of the icon, vertically aligned with the sprite's midpoint
+var _textX = _x + _spriteW;
+var _textY = _y + (_spriteH / 2);
 
 draw_set_font(fntGeneral);
 draw_set_valign(fa_middle);
-
-var _textX = _x + _spriteW + _gap;
-var _textY = _y + (_spriteH / 2);
-draw_text(_textX, _textY, _text);
-
+draw_text(_textX, _textY, coins);
 draw_set_valign(fa_top);

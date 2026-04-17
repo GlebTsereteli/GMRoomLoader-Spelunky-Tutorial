@@ -106,8 +106,8 @@ Generate = function() {
 			
 			// Record the center of this room for the debug path overlay
 			array_push(path, {
-				x: (_col * ROOM_W) + (ROOM_W / 2),
-				y: (_row * ROOM_H) + (ROOM_H / 2),
+				x: (_col * ROOM_WIDTH) + (ROOM_WIDTH / 2),
+				y: (_row * ROOM_HEIGHT) + (ROOM_HEIGHT / 2),
 			});
 		}
 		
@@ -120,24 +120,24 @@ Generate = function() {
 	
 	// Load every room into the world. Rooms are randomly mirrored/flipped to add visual variety
 	// without needing to create separate variants.
-	// Mirroring shifts the anchor by ROOM_W, and flipping LRUD rooms shifts it by ROOM_H,
+	// Mirroring shifts the anchor by ROOM_WIDTH, and flipping LRUD rooms shifts it by ROOM_HEIGHT,
 	// because the transform pivots around the top-left origin
 	for (var _col = 0; _col < cols; _col++) {
 		for (var _row = 0; _row < rows; _row++) {
 			with (rooms[_col][_row]) {
 				// Calculate position
-				var _x = _col * ROOM_W;
-				var _y = _row * ROOM_H;
+				var _x = _col * ROOM_WIDTH;
+				var _y = _row * ROOM_HEIGHT;
 				
 				// 50% chance to mirror any room horizontally
 				if (choose(true, false)) {
-					_x += ROOM_W;
+					_x += ROOM_WIDTH;
 					RoomLoader.Mirror();
 				}
 				
 				// 50% chance to flip LRUD rooms vertically
 				if ((type == ROOM_LRUD) and choose(true, false)) {
-					_y += ROOM_H;
+					_y += ROOM_HEIGHT;
 					RoomLoader.Flip();
 				}
 				
@@ -233,8 +233,8 @@ Regenerate = function() {
 
 /// @desc Recalculates the dungeon's pixel width and height from cols and rows.
 RefreshDimensions = function() {
-	width = cols * ROOM_W;
-	height = rows * ROOM_H;
+	width = cols * ROOM_WIDTH;
+	height = rows * ROOM_HEIGHT;
 };
 
 /// @desc Destroys the current dungeon: unloads each room's payload (keeping shared layers alive) and destroys all spawnables.

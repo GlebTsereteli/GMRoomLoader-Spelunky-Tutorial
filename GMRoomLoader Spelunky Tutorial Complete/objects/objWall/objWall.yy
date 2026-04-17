@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Wall",
-    "path":"folders/01 Game/Dungeon/Contents/Colliders/Wall.yy",
+    "path":"folders/Game/Dungeon/Contents/Colliders/Wall.yy",
   },
   "parentObjectId":{
     "name":"objParentCollider",

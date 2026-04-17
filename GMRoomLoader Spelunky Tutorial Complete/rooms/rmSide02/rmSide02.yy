@@ -103,7 +103,7 @@
   "name":"rmSide02",
   "parent":{
     "name":"05 Side",
-    "path":"folders/01 Game/Dungeon/Rooms/05 Side.yy",
+    "path":"folders/Game/Dungeon/Rooms/05 Side.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

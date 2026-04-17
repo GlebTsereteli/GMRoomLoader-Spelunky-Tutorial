@@ -13,7 +13,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Dungeon",
-    "path":"folders/01 Game/Dungeon.yy",
+    "path":"folders/Game/Dungeon.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -1,7 +1,5 @@
 /// @desc Initialize
 
-randomize();
-
 // Methods live in User Event 0 to keep the Create event focused on data setup
 event_user(0);
 

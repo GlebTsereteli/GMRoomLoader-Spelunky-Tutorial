@@ -14,7 +14,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Player",
-    "path":"folders/01 Game/Player.yy",
+    "path":"folders/Game/Player.yy",
   },
   "parentObjectId":null,
   "persistent":false,

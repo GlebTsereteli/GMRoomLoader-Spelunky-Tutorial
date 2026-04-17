@@ -81,7 +81,7 @@
   "name":"rmLRU02",
   "parent":{
     "name":"02 Left Right Up",
-    "path":"folders/01 Game/Dungeon/Rooms/02 Left Right Up.yy",
+    "path":"folders/Game/Dungeon/Rooms/02 Left Right Up.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

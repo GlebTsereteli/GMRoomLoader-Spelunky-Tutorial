@@ -71,7 +71,7 @@
   "name":"rmLRUD05",
   "parent":{
     "name":"04 Left Right Up Down",
-    "path":"folders/01 Game/Dungeon/Rooms/04 Left Right Up Down.yy",
+    "path":"folders/Game/Dungeon/Rooms/04 Left Right Up Down.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

@@ -536,8 +536,8 @@
   "maintainGms1Font":false,
   "name":"fntGeneral",
   "parent":{
-    "name":"01 Game",
-    "path":"folders/01 Game.yy",
+    "name":"Game",
+    "path":"folders/Game.yy",
   },
   "pointRounding":0,
   "ranges":[

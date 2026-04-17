@@ -4,25 +4,25 @@
 FocusOnDungeon = function() {
 	// Pad the dungeon bounds so the camera doesn't sit flush against the border
 	var _pad = TILE_SIZE * 2;
-	var _paddedW = objDungeon.width + (_pad * 2);
-	var _paddedH = objDungeon.height + (_pad * 2);
+	var _paddedWidth = objDungeon.width + (_pad * 2);
+	var _paddedHeight = objDungeon.height + (_pad * 2);
 	
 	// Pick the zoom that fits the larger axis
-	var _zoom = max(_paddedW / RESOLUTION_W, _paddedH / RESOLUTION_H);
-	var _camW = RESOLUTION_W * _zoom;
-	var _camH = RESOLUTION_H * _zoom;
-	camera_set_view_size(camera, _camW, _camH);
+	var _zoom = max(_paddedWidth / RESOLUTION_WIDTH, _paddedHeight / RESOLUTION_HEIGHT);
+	var _cameraWidth = RESOLUTION_WIDTH * _zoom;
+	var _cameraHeight = RESOLUTION_HEIGHT * _zoom;
+	camera_set_view_size(camera, _cameraWidth, _cameraHeight);
 	
 	// Center on the dungeon
-	var _x = -_pad + (_paddedW / 2) - (_camW / 2);
-	var _y = -_pad + (_paddedH / 2) - (_camH / 2);
+	var _x = -_pad + (_paddedWidth / 2) - (_cameraWidth / 2);
+	var _y = -_pad + (_paddedHeight / 2) - (_cameraHeight / 2);
 	camera_set_view_pos(camera, _x, _y);
 };
 
 /// @desc Track the player at 1:1 zoom, clamped to the dungeon bounds so the camera never leaves it.
 /// @param {Bool} snap Whether to snap to the target position instantly instead of smoothing. [Default: false]
 FollowPlayer = function(_snap = false) {
-	camera_set_view_size(camera, RESOLUTION_W, RESOLUTION_H);
+	camera_set_view_size(camera, RESOLUTION_WIDTH, RESOLUTION_HEIGHT);
 	
 	var _width = camera_get_view_width(camera);
 	var _height = camera_get_view_height(camera);

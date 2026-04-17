@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Exit",
-    "path":"folders/01 Game/Dungeon/Contents/Exit.yy",
+    "path":"folders/Game/Dungeon/Contents/Exit.yy",
   },
   "parentObjectId":null,
   "persistent":false,

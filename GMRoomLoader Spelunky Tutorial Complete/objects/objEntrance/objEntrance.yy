@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Entrance",
-    "path":"folders/01 Game/Dungeon/Contents/Entrance.yy",
+    "path":"folders/Game/Dungeon/Contents/Entrance.yy",
   },
   "parentObjectId":null,
   "persistent":false,

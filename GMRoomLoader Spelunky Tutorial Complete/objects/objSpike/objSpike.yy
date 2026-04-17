@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Spike",
-    "path":"folders/01 Game/Dungeon/Contents/Spike.yy",
+    "path":"folders/Game/Dungeon/Contents/Spike.yy",
   },
   "parentObjectId":null,
   "persistent":false,

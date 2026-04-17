@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Coin",
-    "path":"folders/01 Game/Dungeon/Contents/Coin.yy",
+    "path":"folders/Game/Dungeon/Contents/Coin.yy",
   },
   "parentObjectId":null,
   "persistent":false,
