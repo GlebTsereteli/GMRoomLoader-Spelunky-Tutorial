@@ -3,13 +3,18 @@
 var _moveInput = keyboard_check(ord("D")) - keyboard_check(ord("A"));
 speedX = _moveInput * moveSpeed;
 
-// Apply gravity, clamp at maximum y speed
-speedY = min(speedY + grav, speedYMax);
+// Apply gravity, clamp at maximum fall speed
+speedY = min(speedY + grav, maxFallSpeed);
 
 // Jump
 var _grounded = place_meeting(x, y + 1, objParentCollider);
 if (keyboard_check_pressed(vk_space) and _grounded) {
 	speedY = -jumpSpeed;
+}
+
+// Variable jump height: cut upward velocity on jump key release
+if (keyboard_check_released(vk_space) and (speedY < 0)) {
+	speedY *= jumpCutMult;
 }
 
 // Horizontal collision
