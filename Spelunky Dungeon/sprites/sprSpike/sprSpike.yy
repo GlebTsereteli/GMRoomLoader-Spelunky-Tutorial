@@ -1,10 +1,10 @@
 {
   "$GMSprite":"v2",
   "%Name":"sprSpike",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":63,
-  "bbox_left":0,
-  "bbox_right":63,
+  "bbox_left":12,
+  "bbox_right":51,
   "bbox_top":30,
   "collisionKind":1,
   "collisionTolerance":0,
