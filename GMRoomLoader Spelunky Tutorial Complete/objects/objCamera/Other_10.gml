@@ -3,8 +3,8 @@
 FocusOnDungeon = function() {
 	// Zoom to fit the larger padded side of the dungeon
 	var _pad = TILE_SIZE * 2;
-	var _paddedW = DUNGEON_W + (_pad * 2);
-	var _paddedH = DUNGEON_H + (_pad * 2);
+	var _paddedW = objDungeon.width + (_pad * 2);
+	var _paddedH = objDungeon.height + (_pad * 2);
 	
 	var _zoom = max(_paddedW / RESOLUTION_W, _paddedH / RESOLUTION_H);
 	var _camW = RESOLUTION_W * _zoom;
@@ -20,8 +20,8 @@ FollowPlayer = function(_snap = false) {
 	camera_set_view_size(CAM, RESOLUTION_W, RESOLUTION_H);
 	
 	// Grab the target player position, clamped inside the dungeon
-	var _targetX = clamp(objPlayer.x - CAM_HALFW, -TILE_SIZE, DUNGEON_W + TILE_SIZE - CAM_W);
-	var _targetY = clamp(mean(objPlayer.bbox_top, objPlayer.bbox_bottom) - CAM_HALFH, -TILE_SIZE, DUNGEON_H + TILE_SIZE - CAM_H);
+	var _targetX = clamp(objPlayer.x - CAM_HALFW, -TILE_SIZE, objDungeon.width + TILE_SIZE - CAM_W);
+	var _targetY = clamp(mean(objPlayer.bbox_top, objPlayer.bbox_bottom) - CAM_HALFH, -TILE_SIZE, objDungeon.height + TILE_SIZE - CAM_H);
 	
 	// Lerp towards the target position
 	var _step = max(0.15, _snap);

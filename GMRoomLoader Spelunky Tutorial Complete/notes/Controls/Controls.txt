@@ -1,6 +1,7 @@
 
 Dungeon
 - [R] Regenerate dungeon once. Hold CTRL+R to regenerate every frame.
+- [F1] Toggle debug controls.
 - [1] Toggle debug grid.
 - [2] Toggle debug path.
 - [3] Toggle debug room names.

@@ -15,11 +15,6 @@
 // sizes
 #macro TILE_SIZE 64
 
-#macro DUNGEON_COLS 4
-#macro DUNGEON_ROWS 4
-#macro DUNGEON_W (DUNGEON_COLS * ROOM_W)
-#macro DUNGEON_H (DUNGEON_ROWS * ROOM_H)
-
 #macro ROOM_COLS 10
 #macro ROOM_ROWS 8
 #macro ROOM_W (ROOM_COLS * TILE_SIZE)

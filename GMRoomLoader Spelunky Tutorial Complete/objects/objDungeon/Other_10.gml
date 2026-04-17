@@ -20,24 +20,24 @@ Generate = function() {
 	var _layer = "Border";
 	
 	// Top and bottom rows
-	for (var _col = 0; _col < DUNGEON_COLS * ROOM_COLS; _col++) {
+	for (var _col = 0; _col < cols * ROOM_COLS; _col++) {
 	    instance_create_layer(_col * TILE_SIZE, -TILE_SIZE, _layer, objBorder);
-	    instance_create_layer(_col * TILE_SIZE, DUNGEON_H, _layer, objBorder);
+	    instance_create_layer(_col * TILE_SIZE, height, _layer, objBorder);
 	}
-
+	
 	// Left and right columns + corners
-	for (var _row = -1; _row <= DUNGEON_ROWS * ROOM_ROWS; _row++) {
+	for (var _row = -1; _row <= rows * ROOM_ROWS; _row++) {
 	    instance_create_layer(-TILE_SIZE, _row * TILE_SIZE, _layer, objBorder);
-	    instance_create_layer(DUNGEON_W, _row * TILE_SIZE, _layer, objBorder);
+	    instance_create_layer(width, _row * TILE_SIZE, _layer, objBorder);
 	}
 	
 	#endregion
 	#region Initialize a 2D grid of room data
 	
-	rooms = array_create(DUNGEON_COLS);
-	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
-		rooms[_col] = array_create(DUNGEON_ROWS);
-		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+	rooms = array_create(cols);
+	for (var _col = 0; _col < cols; _col++) {
+		rooms[_col] = array_create(rows);
+		for (var _row = 0; _row < rows; _row++) {
 			// Default to Side rooms, off the main path
 			rooms[_col][_row] = {
 				type: ROOM_SIDE, 
@@ -55,17 +55,17 @@ Generate = function() {
 	path = [];
 	
 	// Pick a random column to start from on the first row
-	var _entryCol = irandom(DUNGEON_COLS - 1);
+	var _entryCol = irandom(cols - 1);
 	
 	// Track the previous room asset used to not repeat the same one twice
 	var _prevAsset = undefined;
 	
-	for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+	for (var _row = 0; _row < rows; _row++) {
 		var _onFirstRow = (_row == 0);
-		var _onLastRow = (_row == DUNGEON_ROWS - 1);
+		var _onLastRow = (_row == rows - 1);
 		
 		// Pick a random column to walk to and drop down from at the end of this row
-		var _exitCol = irandom(DUNGEON_COLS - 1);
+		var _exitCol = irandom(cols - 1);
 		
 		// Walk direction along the row: left or right depending on entry vs exit
 		var _dir = (_exitCol >= _entryCol) ? 1 : -1;
@@ -117,8 +117,8 @@ Generate = function() {
 	#region Load rooms using GMRoomLoader
 	
 	var _prevPathAsset = undefined;
-	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
-		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+	for (var _col = 0; _col < cols; _col++) {
+		for (var _row = 0; _row < rows; _row++) {
 			with (rooms[_col][_row]) {
 				// Calculate position
 				var _x = _col * ROOM_W;
@@ -170,11 +170,10 @@ Generate = function() {
 	}
 	
 	#endregion
-	#region Keep 30% of possible spikes
+	#region Destroy a percentage of loaded spikes
 	
-	var _destroyChance = 0.7; // Percentage from 0 to 1: 70%
 	with (objSpike) {
-		if (random(1) < _destroyChance) {
+		if (random(100) > other.spikeChance) {
 			instance_destroy();
 		}
 	}
@@ -182,9 +181,8 @@ Generate = function() {
 	#endregion
 	#region Spawn coins
 	
-	var _spawnChance = 0.15; // Percentage from 0 to 1: 15%
 	with (objWall) {
-		if (random(1) > _spawnChance) continue;
+		if (random(100) > other.coinChance) continue;
 		if (place_meeting(x, y - 1, other.blockers)) continue;
 		
 		var _x = mean(bbox_left, bbox_right);
@@ -199,10 +197,14 @@ Regenerate = function() {
 	Generate();
 	objCamera.Refresh();
 };
+RefreshDimensions = function() {
+	width = cols * ROOM_W;
+	height = rows * ROOM_H;
+};
 Cleanup = function() {
 	// Clean up loaded rooms without destroying shared layers
-	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
-		for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
+	for (var _col = 0; _col < cols; _col++) {
+		for (var _row = 0; _row < rows; _row++) {
 			rooms[_col][_row].payload.Cleanup(false);
 		}
 	}
@@ -211,4 +213,30 @@ Cleanup = function() {
 	array_foreach(spawnables, function(_object) {
 		instance_destroy(_object);
 	});
+};
+
+ToggleDebugView = function() {
+	if (is_debug_overlay_open()) {
+		show_debug_overlay(false);
+	}
+	else {
+		if (debug.view != undefined) {
+			dbg_view_delete(debug.view);
+		}
+		
+		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 300);
+		
+		dbg_section("Configuration"); {
+			dbg_slider_int(ref_create(debug, "cols"), 3, 10, "Columns");
+			dbg_slider_int(ref_create(debug, "rows"), 3, 10, "Rows");
+			
+			dbg_slider_int(ref_create(debug, "coinChance"), 0, 100, "Coin Chance"); dbg_same_line(); dbg_text("%");
+			dbg_slider_int(ref_create(debug, "spikeChance"), 0, 100, "Spike Chance"); dbg_same_line(); dbg_text("%");
+		}
+		dbg_section("Debug Visuals"); {
+			dbg_checkbox(ref_create(debug, "grid"), "Grid (1)");
+			dbg_checkbox(ref_create(debug, "path"), "Path (2)");
+			dbg_checkbox(ref_create(debug, "roomNames"), "Room Names (3)");
+		}
+	}
 };
