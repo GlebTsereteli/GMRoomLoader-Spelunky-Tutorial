@@ -1,7 +1,0 @@
-
-#macro RESOLUTION_W 640
-#macro RESOLUTION_H 360
-
-#macro LEVEL_SIZE 480
-#macro LEVEL_HALFSIZE (LEVEL_SIZE / 2)
-#macro LEVEL_TAG "Level"

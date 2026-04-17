@@ -1,4 +1,0 @@
-
-zoom.Update();
-UpdateSize();
-Follow();
