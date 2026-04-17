@@ -1,6 +1,6 @@
 /// @desc Initialize
 
-// Initialize methods
+// Methods live in User Event 0 to keep the Create event focused on data setup
 event_user(0); 
 
 // Enable camera
@@ -8,7 +8,8 @@ view_visible[0] = true;
 view_enabled[0] = true;
 camera = view_camera[0];
 
-followingPlayer = false;
+// Toggled with C to switch Refresh() between focusing on the dungeon and following the player
+followingPlayer = false; 
 
 // Start by focusing on the dungeon
 FocusOnDungeon();

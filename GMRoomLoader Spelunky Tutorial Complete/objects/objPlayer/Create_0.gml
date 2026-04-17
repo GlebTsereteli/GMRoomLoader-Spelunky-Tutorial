@@ -1,15 +1,16 @@
 /// @desc Initialize
 
-// Movement
-moveSpeed = 5;
-jumpSpeed = 15;
-jumpCutoff = 0.6;
-grav = 0.7;
-maxFallSpeed = 13;
+// Movement config
+moveSpeed = 5; // Horizontal movement speed
+jumpSpeed = 15; // Initial upward speed when jumping
+jumpCutoff = 0.6; // Multiplier applied to upward speed when jump is released early (for variable jump height)
+grav = 0.7; // Added to speedY each frame
+maxFallSpeed = 13; // Terminal velocity
 
-speedX = 0;
-speedY = 0;
-facing = 1;
+// Movement state
+speedX = 0; // Current horizontal speed
+speedY = 0; // Current vertical speed
+facing = 1; // 1 = right, -1 = left
 
 // Collectibles
-coins = 0;
+coins = 0; // The current amount of coins

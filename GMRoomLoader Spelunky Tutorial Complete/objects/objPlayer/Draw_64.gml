@@ -4,13 +4,13 @@ var _pad = 16;
 var _x = _pad;
 var _y = _pad;
 
-// Sprite
+// Coin icon in the top-left corner
 var _sprite = sprCoinHUD;
 var _spriteW = sprite_get_width(_sprite);
 var _spriteH = sprite_get_height(_sprite);
 draw_sprite(_sprite, 0, _x, _y);
 
-// Text
+// Text. Vertically center against the sprite's midpoint, then restore the default alignment
 var _gap = 8;
 var _text = string(coins);
 

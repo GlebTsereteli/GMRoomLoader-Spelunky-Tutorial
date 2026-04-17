@@ -1,3 +1,3 @@
-/// @desc Die, restart
+/// @desc Restart game
 
 objDungeon.Regenerate();

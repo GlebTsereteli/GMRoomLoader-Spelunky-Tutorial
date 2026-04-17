@@ -5,7 +5,7 @@ if (keyboard_check_pressed(vk_f11)) {
 	window_set_fullscreen(not window_get_fullscreen());
 }
 
-// Regenerate
+// Regenerate on R. Holding Ctrl switches to continuous regeneration for quick iteration
 var _checker = keyboard_check(vk_control) ? keyboard_check : keyboard_check_pressed;
 if (_checker(ord("R"))) {
 	Regenerate();
@@ -21,7 +21,8 @@ if (keyboard_check_pressed(vk_f1)) {
 	ToggleDebugView();
 }
 
-// Regenerate dungeon if we changed any of the tracked variables through the debug view
+// Regenerate if any tracked variable was edited through the debug view.
+// Cleanup runs first (using the old dimensions), then we apply the new value and regenerate
 for (var _i = 0; _i < array_length(debug.trackedVarNames); _i++) {
 	var _varName = debug.trackedVarNames[_i];
 	var _value = debug[$ _varName];
@@ -35,5 +36,5 @@ for (var _i = 0; _i < array_length(debug.trackedVarNames); _i++) {
 	Generate();
 	objCamera.Refresh();
 	
-	break;
+	break; // Only one variable can change per frame, no need to check the rest
 }
