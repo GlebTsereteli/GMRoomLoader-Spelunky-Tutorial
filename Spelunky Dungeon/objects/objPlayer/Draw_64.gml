@@ -14,7 +14,7 @@ draw_sprite(_sprite, 0, _x, _y);
 var _gap = 8;
 var _text = string(coins);
 
-draw_set_font(fntHUD);
+draw_set_font(fntGeneral);
 draw_set_valign(fa_middle);
 
 var _textX = _x + _spriteW + _gap;

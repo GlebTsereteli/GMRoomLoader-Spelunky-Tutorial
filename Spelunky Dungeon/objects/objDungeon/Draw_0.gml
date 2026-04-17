@@ -25,7 +25,7 @@ if (pathVisible) {
 
 // Draw room names
 if (roomNamesVisible) {
-	draw_set_font(fntDebug);
+	draw_set_font(fntGeneral);
 	for (var _col = 0; _col < DUNGEON_COLS; _col++) {
 	    for (var _row = 0; _row < DUNGEON_ROWS; _row++) {
 	        var _x = (_col * ROOM_W) + 16;

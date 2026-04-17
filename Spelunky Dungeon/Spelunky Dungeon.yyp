@@ -49,8 +49,7 @@
   },
   "name":"Spelunky Dungeon",
   "resources":[
-    {"id":{"name":"fntDebug","path":"fonts/fntDebug/fntDebug.yy",},},
-    {"id":{"name":"fntHUD","path":"fonts/fntHUD/fntHUD.yy",},},
+    {"id":{"name":"fntGeneral","path":"fonts/fntGeneral/fntGeneral.yy",},},
     {"id":{"name":"Controls","path":"notes/Controls/Controls.yy",},},
     {"id":{"name":"Credits","path":"notes/Credits/Credits.yy",},},
     {"id":{"name":"GMRoomLoader Info","path":"notes/GMRoomLoader Info/GMRoomLoader Info.yy",},},

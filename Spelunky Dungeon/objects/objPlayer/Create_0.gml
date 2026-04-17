@@ -4,8 +4,8 @@ event_user(0);
 
 moveSpeed = 5;
 jumpSpeed = 15;
-jumpCutMult = 0.7;
-grav = 0.75;
+jumpCutoff = 0.5;
+grav = 0.7;
 maxFallSpeed = 13;
 
 speedX = 0;

@@ -12,9 +12,9 @@ if (keyboard_check_pressed(vk_space) and _grounded) {
 	speedY = -jumpSpeed;
 }
 
-// Variable jump height: cut upward velocity on jump key release
+// Variable jump height: releasing jump early caps upward speed for a shorter hop
 if (keyboard_check_released(vk_space) and (speedY < 0)) {
-	speedY *= jumpCutMult;
+	speedY = max(speedY, -jumpSpeed * jumpCutoff);
 }
 
 // Horizontal collision
