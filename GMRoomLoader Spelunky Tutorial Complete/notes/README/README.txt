@@ -39,7 +39,7 @@ Below you'll find an overview of how the project is structured.
 - `objCoin`. Collectible coin with randomized sine-wave bobbing. Adds to the player's coin count on collision.
 - `objSpike`. Hazard that restarts the game on contact with the player.
 
-## Generation Algorithm
+### Generation Algorithm
 
 The dungeon is generated in a few distinct stages, each handled in its own region inside `objDungeon`'s `Generate()` method:
 
@@ -58,7 +58,7 @@ The dungeon is generated in a few distinct stages, each handled in its own regio
 
 Room variations and object categories are discovered via asset tags (`RoomLR`, `RoomLRU`, `Blocker`, `Spawnable`, etc.), so new rooms or object types can be added without touching the generator code.
 
-## Main Room & Layers
+### Main Room & Layers
 
 `rmGame` is the main room we start in. It's where `objDungeon` lives and where we load the contents of other rooms into, acting as the host room.
 
@@ -74,7 +74,7 @@ The `Spikes` and `Walls` layers are shared between `rmGame` and all rooms loaded
 
 Note that when we destroy loaded room contents in `objDungeon`'s `Cleanup()` method, we avoid destroying these shared layers by passing `false` to the [payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview)'s `.Cleanup()` method.
 
-## Dungeon Rooms
+### Dungeon Rooms
 
 Dungeon rooms live in the Game/Dungeon/Rooms folder and follow the `rmRoom<Type><Index>` naming convention, where `<Type>` is one of the five room types and `<Index>` distinguishes variants of the same type (e.g. `rmRoomLRUD1`, `rmRoomLRUD2`).
 
@@ -91,7 +91,7 @@ Rooms are grouped by type using asset tags:
 
 Each room contains hand-placed walls on the `Walls` layer and spikes on the `Spikes` layer.
 
-## Player
+### Player
 
 `objPlayer` is a straightforward platformer character controller.
 - **Movement and jumping.** Movement reads `-1/0/+1` from the `A/D` keys, jumping uses variable height (releasing Space early caps the upward speed for a shorter hop), and gravity is a constant added each frame up to a terminal velocity.
@@ -99,7 +99,7 @@ Each room contains hand-placed walls on the `Walls` layer and spikes on the `Spi
 - **Interactions.** Collisions with `objCoin` add to the coin count, collisions with `objSpike` regenerate the dungeon, and pressing **E** while overlapping `objExit` regenerates the dungeon as well, acting as a "win" condition.
 - **HUD.** The coin counter is drawn in the top-left of the GUI layer, with the coin icon and the count side by side.
 
-## Camera
+### Camera
 
 `objCamera` handles all camera framing. It has two modes, toggled with **C**:
 - **Dungeon Overview** (`FocusOnDungeon()` method). Zooms out and centers on the full dungeon with padding around the edges, so the whole layout is visible at once. This is the default mode the camera starts in.
