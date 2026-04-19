@@ -1,7 +1,7 @@
 {
   "$GMNotes":"v1",
-  "%Name":"Controls",
-  "name":"Controls",
+  "%Name":"README",
+  "name":"README",
   "parent":{
     "name":"GMRoomLoader Spelunky Tutorial Complete",
     "path":"GMRoomLoader Spelunky Tutorial Complete.yyp",

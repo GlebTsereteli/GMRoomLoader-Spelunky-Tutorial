@@ -10,8 +10,8 @@
   "name":"objCamera",
   "overriddenProperties":[],
   "parent":{
-    "name":"Game",
-    "path":"folders/Game.yy",
+    "name":"Other Assets",
+    "path":"folders/Game/Other Assets.yy",
   },
   "parentObjectId":null,
   "persistent":false,

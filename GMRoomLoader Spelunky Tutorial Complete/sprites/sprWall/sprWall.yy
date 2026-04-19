@@ -28,7 +28,7 @@
   "origin":0,
   "parent":{
     "name":"Wall",
-    "path":"folders/Game/Dungeon/Contents/Colliders/Wall.yy",
+    "path":"folders/Game/Dungeon/Colliders/Wall.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

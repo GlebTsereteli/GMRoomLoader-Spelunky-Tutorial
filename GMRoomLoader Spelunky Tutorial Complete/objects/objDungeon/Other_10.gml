@@ -7,7 +7,7 @@ Generate = function() {
 	
 	// Wrap the dungeon in solid blocks so the player can't escape through room openings
 	// that happen to land on the outer edges
-	var _layer = "Border";
+	var _layer = "Walls";
 	
 	// Top and bottom rows
 	for (var _col = 0; _col < cols * ROOM_COLS; _col++) {
@@ -33,8 +33,8 @@ Generate = function() {
 		rooms[_col] = array_create(rows);
 		for (var _row = 0; _row < rows; _row++) {
 			rooms[_col][_row] = {
-				type: ROOM_SIDE, 
-				asset: ArrayGetRandom(assets[$ ROOM_SIDE]),
+				type: ROOM_SIDE,
+				asset: GetRandomRoom(ROOM_SIDE),
 				col: _col,
 				row: _row,
 				payload: undefined,
@@ -43,23 +43,24 @@ Generate = function() {
 	}
 	
 	#endregion
-	
-	// Track path rooms for spawning player and doors
-	var _pathRooms = [];
-	
 	#region Generate main path
 	
 	// Build a snaking path from the top of the dungeon to the bottom.
 	// On each row, walk horizontally from an entry column to an exit column,
 	// then drop down into the next row. Rooms along this walk get assigned
 	// the correct type (LR, LRU, LRD, LRUD) based on which openings they need
-	path = [];
+	
+	// Track path rooms for spawning player and entrance/exit doors
+	var _pathRooms = [];
 	
 	// Pick a random column to start from on the first row
 	var _entryCol = irandom(cols - 1);
 	
 	// Track the previous room asset used to not repeat the same room twice
 	var _prevAsset = undefined;
+	
+	// Reset the debug path overlay for this generation
+	debug.path = [];
 	
 	for (var _row = 0; _row < rows; _row++) {
 		var _onFirstRow = (_row == 0);
@@ -74,44 +75,44 @@ Generate = function() {
 		// Walk each room along this row, from entry column to exit column
 		for (var _col = _entryCol; _col != _exitCol + _dir; _col += _dir) {
 			// Did we drop into this row here? (not the first row, and this is where we entered)
-			var _hasCeiling = (not _onFirstRow and (_col == _entryCol));
+			var _cameFromAbove = (not _onFirstRow and (_col == _entryCol));
 			
-			// Do we drop out of this row here? (not the last row, and this is where we exit)
-			var _hasFloor = (not _onLastRow and (_col == _exitCol));
+			// Will we drop out of this row here? (not the last row, and this is where we exit)
+			var _droppingDown = (not _onLastRow and (_col == _exitCol));
 			
-			// Pick the room type based on whether we enter from above and/or exit below
+			// Pick the room type based on whether we came from above and/or are dropping down
 			with (rooms[_col][_row]) {
 				type = ROOM_LR;
-				if (_hasCeiling and _hasFloor) {
+				if (_cameFromAbove and _droppingDown) {
 					type = ROOM_LRUD;
 				}
-				else if (_hasFloor) {
+				else if (_droppingDown) {
 					type = ROOM_LRD;
 				}
-				else if (_hasCeiling) {
+				else if (_cameFromAbove) {
 					type = ROOM_LRU;
 				}
 				
 				// Pick a random asset for this room type, re-rolling if it matches the previous room
-				// so the player doesn't walk through two identical-looking rooms in a row
+				// so the player doesn't walk through two identical rooms in a row
 				do {
-					asset = ArrayGetRandom(other.assets[$ type]);
+					asset = other.GetRandomRoom(type);
 				}
 				until (asset != _prevAsset)
 				_prevAsset = asset;
 				
-				// Track path rooms
+				// Track this room for spawning the player (first) and exit (last)
 				array_push(_pathRooms, self);
 			}
 			
 			// Record the center of this room for the debug path overlay
-			array_push(path, {
+			array_push(debug.path, {
 				x: (_col * ROOM_WIDTH) + (ROOM_WIDTH / 2),
 				y: (_row * ROOM_HEIGHT) + (ROOM_HEIGHT / 2),
 			});
 		}
 		
-		// The exit of this row becomes the entry of the next
+		// The exit column of this row becomes the entry column for the next row
 		_entryCol = _exitCol;
 	}
 	
@@ -202,7 +203,7 @@ Generate = function() {
 		
 		var _x = mean(bbox_left, bbox_right);
 		var _y = y - (TILE_SIZE / 2);
-		instance_create_layer(_x, _y, "Walls", objCoin);
+		instance_create_layer(_x, _y, "Coins", objCoin);
 	}
 	
 	#endregion
@@ -222,6 +223,14 @@ GetFreeWall = function(_walls) {
 	}
 	
 	return noone;
+};
+
+/// @desc Returns a random room asset of the given type.
+/// @param {String} type The room type constant (ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE).
+/// @returns {Asset.GMRoom}
+GetRandomRoom = function(_type) {
+	var _rooms = assets[$ _type];
+	return _rooms[irandom(array_length(_rooms) - 1)];
 };
 
 /// @desc Cleans up the current dungeon, generates a new one, and reframes the camera.
@@ -262,7 +271,7 @@ ToggleDebugView = function() {
 			dbg_view_delete(debug.view);
 		}
 		
-		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 300);
+		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 245);
 		
 		dbg_section("Configuration"); {
 			dbg_slider_int(ref_create(debug, "cols"), 3, 10, "Columns");
@@ -272,9 +281,9 @@ ToggleDebugView = function() {
 			dbg_slider_int(ref_create(debug, "spikeChance"), 0, 100, "Spike Chance"); dbg_same_line(); dbg_text("%");
 		}
 		dbg_section("Debug Visuals"); {
-			dbg_checkbox(ref_create(debug, "grid"), "Grid (1)");
-			dbg_checkbox(ref_create(debug, "path"), "Path (2)");
-			dbg_checkbox(ref_create(debug, "roomNames"), "Room Names (3)");
+			dbg_checkbox(ref_create(debug, "gridVisible"), "Grid (1)");
+			dbg_checkbox(ref_create(debug, "pathVisible"), "Path (2)");
+			dbg_checkbox(ref_create(debug, "roomNamesVisible"), "Room Names (3)");
 		}
 	}
 };

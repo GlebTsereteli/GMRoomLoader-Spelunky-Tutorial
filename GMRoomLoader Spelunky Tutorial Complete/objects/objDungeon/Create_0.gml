@@ -15,9 +15,7 @@ width = undefined; // Dungeon width in pixels
 height = undefined; // Dungeon height in pixels
 RefreshDimensions(); // Calculate width/height from cols/rows
 
-// Storage, populated by Generate()
-rooms = undefined; // 2D array of room data structs, indexed [col][row]
-path = undefined; // Array of {x, y} points along the main path, used for the visual overlay
+rooms = undefined; // 2D array of room data structs, indexed [col][row]. Populated by Generate()
 
 // Group room assets by type, pulled from asset tags ("RoomLR", "RoomLRU", etc.).
 // New room variations can be added just by tagging them
@@ -34,10 +32,13 @@ spawnables = tag_get_asset_ids("Spawnable", asset_object); // Destroyed during C
 #region Debug
 
 debug = {
+	// Array of {x, y} points along the main path, used for the visual overlay
+	path: undefined, 
+	
 	// Overlay toggles (bound to keys 1/2/3)
-	grid: true,
-	path: true,
-	roomNames: true,
+	gridVisible: true,
+	pathVisible: true,
+	roomNamesVisible: true,
 	
 	// Debug view handle + names of tracked config variables for live regeneration
 	view: undefined,

@@ -1,7 +1,7 @@
 /// @desc Draw debug
 
 // Grid. Draw vertical and horizontal lines between each row and column
-if (debug.grid) {
+if (debug.gridVisible) {
 	draw_set_color(#DDE3F0);
 	for (var _col = 0; _col <= cols; _col++) {
 	    var _x = _col * ROOM_WIDTH;
@@ -14,18 +14,18 @@ if (debug.grid) {
 }
 
 // Path. Draw a line between each pair of adjacent path points (stopping one short to avoid overflow)
-if (debug.path) {
+if (debug.pathVisible) {
 	draw_set_color(#F2C200);
-	for (var _i = 0; _i < array_length(path) - 1; _i++) {
-	    var _a = path[_i];
-	    var _b = path[_i + 1];
+	for (var _i = 0; _i < array_length(debug.path) - 1; _i++) {
+	    var _a = debug.path[_i];
+	    var _b = debug.path[_i + 1];
 	    draw_line_width(_a.x, _a.y, _b.x, _b.y, 8);
 	}
 	draw_set_color(c_white);
 }
 
 // Room names. Draw each room's asset name in its top-left corner
-if (debug.roomNames) {
+if (debug.roomNamesVisible) {
 	draw_set_font(fntGeneral);
 	var _offset = 16;
 	for (var _col = 0; _col < cols; _col++) {

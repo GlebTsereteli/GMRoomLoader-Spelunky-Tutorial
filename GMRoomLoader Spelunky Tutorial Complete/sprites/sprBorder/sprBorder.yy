@@ -26,7 +26,7 @@
   "origin":0,
   "parent":{
     "name":"Border",
-    "path":"folders/Game/Dungeon/Contents/Colliders/Border.yy",
+    "path":"folders/Game/Dungeon/Colliders/Border.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

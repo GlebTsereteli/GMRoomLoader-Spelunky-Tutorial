@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Colliders",
-    "path":"folders/Game/Dungeon/Contents/Colliders.yy",
+    "path":"folders/Game/Dungeon/Colliders.yy",
   },
   "parentObjectId":null,
   "persistent":false,

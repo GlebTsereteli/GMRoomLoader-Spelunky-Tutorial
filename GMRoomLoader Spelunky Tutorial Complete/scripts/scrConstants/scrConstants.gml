@@ -14,7 +14,7 @@
 #macro ROOM_TYPES [ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE]
 
 // Sizes
-#macro TILE_SIZE 64 // Base tile size in pixels
+#macro TILE_SIZE 64 // Tile size in pixels
 
 #macro ROOM_COLS 10 // Tiles per room, horizontally
 #macro ROOM_ROWS 8 // Tiles per room, vertically

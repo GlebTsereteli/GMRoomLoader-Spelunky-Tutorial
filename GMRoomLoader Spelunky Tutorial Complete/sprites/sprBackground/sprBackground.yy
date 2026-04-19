@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Game",
-    "path":"folders/Game.yy",
+    "name":"Other Assets",
+    "path":"folders/Game/Other Assets.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
