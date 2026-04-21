@@ -58,6 +58,15 @@ The dungeon is generated in a few distinct stages, each handled in its own regio
 
 Room variations and object categories are discovered via asset tags (`RoomLR`, `RoomLRU`, `Blocker`, `Spawnable`, etc.), so new rooms or object types can be added without touching the generator code.
 
+### GMRoomLoader Usage
+
+This project uses the following GMRoomLoader features:
+- [RoomLoader.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load) loads each dungeon room into the world and returns a [Payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview) stored per room for cleanup later.
+- [RoomLoader.Mirror()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#mirror) and [RoomLoader.Flip()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#flip) are applied randomly when loading to add visual variety without needing to create separate room variants.
+- [payload.GetInstances(objWall)](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstances) retrieves the wall instances from the first and last path rooms to find valid spawn positions for the player, entrance, and exit.
+- [payload.Cleanup()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/cleanup#cleanup-1) unloads each room's contents when the dungeon regenerates.
+- The [ROOMLOADER_MERGE_LAYERS](https://glebtsereteli.github.io/GMRoomLoader/pages/api/config#roomloader-merge-layers) configuration macro is set to `true` so that the `Walls` and `Spikes` layers are shared between the host room and all loaded rooms, keeping layer depths consistent across every load.
+
 ### Main Room & Layers
 
 `rmGame` is the main room we start in. It's where `objDungeon` lives and where we load the contents of other rooms into, acting as the host room.
@@ -69,8 +78,6 @@ It has the following layers:
 - **Spikes**. Holds instances of `objSpike` loaded via GMRoomLoader.
 - **Walls**. Holds programmatically spawned `objBorder` instances and `objWall` instances from rooms loaded via GMRoomLoader.
 - **BackgroundPattern** and **BackgroundFill**. Used for the background pattern and fill respectively.
-
-The `Spikes` and `Walls` layers are shared between `rmGame` and all rooms loaded with GMRoomLoader. This is enabled by setting the `GMROOMLOADER_MERGE_LAYERS` config macro to `true` in the `RoomLoaderConfig` script. When a room is loaded, instead of creating new layers with matching names, GMRoomLoader reuses the existing ones from `rmGame`. This keeps the host room's layer depths intact across all loads.
 
 ### Dungeon Rooms
 

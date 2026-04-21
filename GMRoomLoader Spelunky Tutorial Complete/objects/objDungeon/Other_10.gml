@@ -133,17 +133,17 @@ Generate = function() {
 				// 50% chance to mirror any room horizontally
 				if (choose(true, false)) {
 					_x += ROOM_WIDTH;
-					RoomLoader.Mirror();
+					RoomLoader.Mirror(); // @GMRoomLoader
 				}
 				
 				// 50% chance to flip LRUD rooms vertically
 				if ((type == ROOM_LRUD) and choose(true, false)) {
 					_y += ROOM_HEIGHT;
-					RoomLoader.Flip();
+					RoomLoader.Flip(); // @GMRoomLoader
 				}
 				
 				// Load room and store payload to clean up later
-				payload = RoomLoader.Load(asset, _x, _y);
+				payload = RoomLoader.Load(asset, _x, _y); // @GMRoomLoader
 			}
 		}
 	}
@@ -152,7 +152,7 @@ Generate = function() {
 	#region Spawn player & entrance
 	
 	// Grab all walls in the first path room and shuffle them for a random pick
-	var _walls = array_first(_pathRooms).payload.GetInstances(objWall);
+	var _walls = array_first(_pathRooms).payload.GetInstances(objWall); // @GMRoomLoader
 	array_shuffle_ext(_walls);
 	
 	// Find a wall with empty space above it, then spawn the player and entrance on top
@@ -170,7 +170,7 @@ Generate = function() {
 	#region Spawn exit
 	
 	// Grab all walls in the last path room and sort them bottom-to-top so the exit spawns as low as possible
-	var _walls = array_last(_pathRooms).payload.GetInstances(objWall);
+	var _walls = array_last(_pathRooms).payload.GetInstances(objWall); // @GMRoomLoader
 	array_sort(_walls, function(_a, _b) {
 		return sign(_b.y - _a.y);
 	});
@@ -251,7 +251,7 @@ Cleanup = function() {
 	// Clean up each loaded room's payload
 	for (var _col = 0; _col < cols; _col++) {
 		for (var _row = 0; _row < rows; _row++) {
-			rooms[_col][_row].payload.Cleanup();
+			rooms[_col][_row].payload.Cleanup(); // @GMRoomLoader
 		}
 	}
 	
