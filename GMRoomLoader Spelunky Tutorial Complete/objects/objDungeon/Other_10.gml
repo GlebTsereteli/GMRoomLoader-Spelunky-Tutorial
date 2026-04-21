@@ -274,8 +274,8 @@ ToggleDebugView = function() {
 		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 245);
 		
 		dbg_section("Configuration"); {
-			dbg_slider_int(ref_create(debug, "cols"), 3, 10, "Columns");
-			dbg_slider_int(ref_create(debug, "rows"), 3, 10, "Rows");
+			dbg_slider_int(ref_create(debug, "cols"), 2, 10, "Columns");
+			dbg_slider_int(ref_create(debug, "rows"), 2, 10, "Rows");
 			
 			dbg_slider_int(ref_create(debug, "coinChance"), 0, 100, "Coin Chance"); dbg_same_line(); dbg_text("%");
 			dbg_slider_int(ref_create(debug, "spikeChance"), 0, 100, "Spike Chance"); dbg_same_line(); dbg_text("%");

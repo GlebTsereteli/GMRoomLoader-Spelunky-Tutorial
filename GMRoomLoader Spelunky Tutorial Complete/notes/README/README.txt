@@ -60,7 +60,7 @@ Room variations and object categories are discovered via asset tags (`RoomLR`, `
 
 ### GMRoomLoader Usage
 
-This project uses the following GMRoomLoader features:
+This project uses the following GMRoomLoader features. All relevant lines in the codebase are marked with `// @GMRoomLoader` comments.
 - [RoomLoader.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load) loads each dungeon room into the world and returns a [Payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview) stored per room for cleanup later.
 - [RoomLoader.Mirror()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#mirror) and [RoomLoader.Flip()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#flip) are applied randomly when loading to add visual variety without needing to create separate room variants.
 - [payload.GetInstances(objWall)](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstances) retrieves the wall instances from the first and last path rooms to find valid spawn positions for the player, entrance, and exit.
