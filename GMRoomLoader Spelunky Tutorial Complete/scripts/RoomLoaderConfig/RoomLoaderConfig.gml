@@ -24,9 +24,6 @@
 // If no matching layer exists, a new one will be created.
 // 
 // If false: a new layer is always created, even if a layer with the same name already exists.
-// 
-// WARNING: Enabling this may cause shared layers from multiple rooms to be unintentionally destroyed 
-// during payload.Cleanup().
 #macro ROOMLOADER_MERGE_LAYERS true
 
 // Whether loaded tilemaps should be merged into existing tilemaps (true) or not (false).
@@ -44,8 +41,6 @@
 #macro ROOMLOADER_DELIVER_PAYLOAD true
 
 // Whether to create empty layers when Loading (true) or skip them (false).
-// If true: empty layers are created. Can be useful for merging future layers with the same name.
-// If false: empty layers are ignored to improve Loading performance.
 #macro ROOMLOADER_LOAD_EMPTY_LAYERS false
 
 #endregion

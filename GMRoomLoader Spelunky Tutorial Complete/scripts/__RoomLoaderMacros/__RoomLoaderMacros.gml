@@ -3,7 +3,7 @@
 #region Info
 
 #macro __ROOMLOADER_VERSION "v3.0.0" // major.minor.patch
-#macro __ROOMLOADER_DATE "2026.XX.XX" // year.month.day
+#macro __ROOMLOADER_DATE "2026.03.31" // year.month.day
 #macro __ROOMLOADER_NAME "GMRoomLoader"
 
 #endregion
@@ -19,12 +19,25 @@
 #macro __ROOMLOADER_LAYER_START_LOAD \
 if (not __ROOMLOADER_HAS_FLAG) return; \
 if (__HasFailedFilters()) return; \
-var _layer = __RoomLoaderGetLayer(__layerData); \
-if ((__fx != undefined) and (ROOMLOADER_FLAG.EFFECTS & _flags)) { \
-	layer_set_fx(_layer, __fx); \
+\
+if (ROOMLOADER_MERGE_LAYERS and layer_exists(__layerData.name)) { \
+	var _layer = layer_get_id(__layerData.name); \
 } \
-if (ROOMLOADER_DELIVER_PAYLOAD) { \
-	RoomLoader.__payload.__layers.__Add(_layer, __layerData.name); \
+else { \
+	var _layer = layer_create(__layerData.depth, __layerData.name); \
+	layer_set_visible(_layer, __layerData.visible); \
+	layer_x(_layer, __layerData.xoffset); \
+	layer_y(_layer, __layerData.yoffset); \
+	layer_hspeed(_layer, __layerData.hspeed); \
+	layer_vspeed(_layer, __layerData.vspeed); \
+	\
+	if ((__fx != undefined) and (ROOMLOADER_FLAG.EFFECTS & _flags)) { \
+		layer_set_fx(_layer, __fx); \
+	} \
+	\
+	if (ROOMLOADER_DELIVER_PAYLOAD) { \
+		RoomLoader.__payload.__layers.__Add(_layer, __layerData.name); \
+	} \
 }
 
 #endregion
@@ -44,10 +57,11 @@ var _iY = _y1 + (-_xScaled * _sin) + (_yScaled * _cos); \
 var _preCreate = _iData.preCreate; \
 var _xScalePrev = _preCreate.image_xscale; \
 var _yScalePrev = _preCreate.image_yscale; \
+var _anglePrev = _preCreate.image_angle; \
 \
 _preCreate.image_xscale *= _xScale; \
 _preCreate.image_yscale *= _yScale; \
-_preCreate.image_angle += _angle;
+_preCreate.image_angle = _angle + (_preCreate.image_angle * sign(_xScale * _yScale));
 
 #macro __ROOMLOADER_INST_LAYER_PRELOAD \		
 if (ROOMLOADER_DELIVER_PAYLOAD) { \
@@ -66,7 +80,7 @@ if (ROOMLOADER_DELIVER_PAYLOAD) { \
 __ROOMLOADER_INST_CC \
 _preCreate.image_xscale = _xScalePrev; \
 _preCreate.image_yscale = _yScalePrev; \
-_preCreate.image_angle -= _angle;
+_preCreate.image_angle = _anglePrev;
 
 #endregion
 #region Tilemaps
@@ -252,6 +266,10 @@ var _left = _left01 * _scaledW; \
 var _top = _top01 * _scaledH; \
 var _width = min(_width01 * _scaledW, _scaledW - _left); \
 var _height = min(_height01 * _scaledH, _scaledH - _top); \
+\
+if ((_width <= 0) or (_height <= 0)) { \
+	__RoomLoaderErrorMethod("RoomLoader", _methodName, $"Screenshot resulted in zero size ({_width}x{_height}).") ; \
+} \
 \
 var _finalSurf = surface_create(_width, _height); \
 surface_set_target(_finalSurf); { \

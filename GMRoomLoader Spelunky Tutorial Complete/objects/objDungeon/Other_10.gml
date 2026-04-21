@@ -248,10 +248,10 @@ RefreshDimensions = function() {
 
 /// @desc Destroys the current dungeon: unloads each room's payload (keeping shared layers alive) and destroys all spawnables.
 Cleanup = function() {
-	// Clean up each loaded room's payload. Pass 'false' to .Cleanup() to keep the shared layers alive
+	// Clean up each loaded room's payload
 	for (var _col = 0; _col < cols; _col++) {
 		for (var _row = 0; _row < rows; _row++) {
-			rooms[_col][_row].payload.Cleanup(false);
+			rooms[_col][_row].payload.Cleanup();
 		}
 	}
 	

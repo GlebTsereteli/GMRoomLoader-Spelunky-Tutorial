@@ -1,8 +1,6 @@
 // feather ignore all
 
-/// @func RoomLoaderPayload() constructor
-/// 
-/// • Returned from RoomLoader.Load(). Stores all layers and elements created by RoomLoader.Load(), handles element fetching and cleanup.
+/// • Returned from RoomLoader.Load(). Stores all newly created layers and elements, handles element fetching and cleanup.
 /// • Only used by RoomLoader.Load() and should NOT be explicitly instantiated.
 /// • Documentation: https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview
 /// 
@@ -122,6 +120,15 @@ function RoomLoaderPayload(_room) constructor {
 		return (is_undefined(_obj) ? __instances.__ids : array_filter(__instances.__ids, _Filter));
 	};
 	
+	/// Detaches instances from the payload and stops tracking them. This allows instance cleanup to be handled separately from the rest of the payload.
+	/// NOTE: If detached instances remain on their original layers and those layers are destroyed during .Cleanup(), the instances will still be destroyed.
+	/// 
+	/// @returns {Array<Id.Instance>}
+	/// @self RoomLoaderPayload
+	static DetachInstances = function() {
+		return __instances.__Detach();
+	};
+	
 	/// Returns the ID of the created Tilemap matching the given layer name if found, or undefined if not found.
 	/// 
 	/// @param {String} layerName The Tile layer name to search for.
@@ -198,25 +205,6 @@ function RoomLoaderPayload(_room) constructor {
 		return __particleSystems.__ids;
 	};
 	
-	/// Returns the ID of the created Background matching the given layer name if found, or undefined if not found.
-	/// 
-	/// @param {String} layerName The Background layer name to search for.
-	/// 
-	/// @returns {Id.Background,Undefined}
-	/// @self RoomLoaderPayload
-	static GetBackground = function(_layerName) {
-		__RoomLoaderCatchString(__messagePrefix, "GetBackground", _layerName, "get a Background ID from the", "layer name");
-		return __backgrounds.__Get(_layerName);
-	};
-	
-	/// Returns an array of created Backgrounds.
-	/// 
-	/// @returns {Array<Id.Background>}
-	/// @self RoomLoaderPayload
-	static GetBackgrounds = function() {
-		return __backgrounds.__ids;
-	};
-	
 	/// Returns the ID of the created Text matching the given room ID if found, or undefined if not found.
 	/// 
 	/// @param {String} roomId The room ID of the Text to search for.
@@ -236,28 +224,35 @@ function RoomLoaderPayload(_room) constructor {
 		return __texts.__ids;
 	};
 	
+	/// Returns the ID of the created Background matching the given layer name if found, or undefined if not found.
+	/// 
+	/// @param {String} layerName The Background layer name to search for.
+	/// 
+	/// @returns {Id.Background,Undefined}
+	/// @self RoomLoaderPayload
+	static GetBackground = function(_layerName) {
+		__RoomLoaderCatchString(__messagePrefix, "GetBackground", _layerName, "get a Background ID from the", "layer name");
+		return __backgrounds.__Get(_layerName);
+	};
+	
+	/// Returns an array of created Backgrounds.
+	/// 
+	/// @returns {Array<Id.Background>}
+	/// @self RoomLoaderPayload
+	static GetBackgrounds = function() {
+		return __backgrounds.__ids;
+	};
+	
 	#endregion
 	#region Cleanup
 	
-	/// Detaches instances from the payload and stops tracking them. This allows instance cleanup to be handled separately from the rest of the payload.
-	/// NOTE: If detached instances remain on their original layers and those layers are destroyed during .Cleanup(), the instances will still be destroyed.
-	/// 
-	/// @returns {Array<Id.Instance>}
-	/// @self RoomLoaderPayload
-	static DetachInstances = function() {
-		return __instances.__Detach();
-	};
-	
-	/// Destroys created layers and their elements. After calling this method, the instance becomes practically useless and should be dereferenced to be picked up by the Garbage Collector.
-	/// NOTE: Setting destroyLayers to false can be useful if ROOMLOADER_MERGE_LAYERS is set to true and you don't want to accidentally destroy layers shared between multiple loaded rooms, and destroy only created elements instead.
-	/// 
-	/// @param {Bool} destroyLayers Whether to destroy loaded layers (true) or not (false). [Default: true]
+	/// Destroys all created layers and elements.
+	/// After calling this method, the Payload instance should be dereferenced to be picked up by the Garbage Collector.
 	/// 
 	/// @returns {Struct.RoomLoaderPayload}
 	/// @self RoomLoaderPayload
-	static Cleanup = function(_destroyLayers = true) {
+	static Cleanup = function() {
 		static _methodName = "Cleanup";
-		static _benchMessage = "Unloaded";
 		
 		if (__cleanedUp) {
 			__RoomLoaderLogMethod(__messagePrefix, _methodName, $"data for <{room_get_name(__room)}> is already cleaned up");
@@ -272,12 +267,10 @@ function RoomLoaderPayload(_room) constructor {
 		__particleSystems.__Destroy();
 		__texts.__Destroy();
 		__backgrounds.__Destroy();
-		if (_destroyLayers) {
-			__layers.__Destroy();
-		}
+		__layers.__Destroy();
 		__cleanedUp = true;
 		
-		__RoomLoaderLogMethodTimed(__messagePrefix, _methodName, _benchMessage, __room);
+		__RoomLoaderLogMethodTimed(__messagePrefix, _methodName, "Unloaded", __room);
 		
 		return self;
 	};
@@ -315,6 +308,12 @@ function RoomLoaderPayload(_room) constructor {
 			__ids = array_create(_n, noone);
 			__roomIds = array_create(_n, noone);
 		};
+		static __Finalize = function() {
+			if (__index != array_length(__ids)) {
+				array_resize(__ids, __index);
+				array_resize(__roomIds, __index);
+			}
+		};
 		static __Get = function(_roomId) {
 			var _index = array_get_index(__roomIds, _roomId);
 			return ((_index == -1) ? noone : __ids[_index]);
@@ -327,9 +326,10 @@ function RoomLoaderPayload(_room) constructor {
 			return _ids;
 		};
 		static __Destroy = function() {
-			array_foreach(__ids, function(_inst) {
-				instance_destroy(_inst);
-			});
+			var _i = 0; repeat (array_length(__ids)) {
+				instance_destroy(__ids[_i]);
+				_i++;
+			}
 		};
 	};
 	static __messagePrefix = "Payload";

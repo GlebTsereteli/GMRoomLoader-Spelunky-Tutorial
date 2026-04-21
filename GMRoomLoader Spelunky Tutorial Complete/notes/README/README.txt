@@ -72,8 +72,6 @@ It has the following layers:
 
 The `Spikes` and `Walls` layers are shared between `rmGame` and all rooms loaded with GMRoomLoader. This is enabled by setting the `GMROOMLOADER_MERGE_LAYERS` config macro to `true` in the `RoomLoaderConfig` script. When a room is loaded, instead of creating new layers with matching names, GMRoomLoader reuses the existing ones from `rmGame`. This keeps the host room's layer depths intact across all loads.
 
-Note that when we destroy loaded room contents in `objDungeon`'s `Cleanup()` method, we avoid destroying these shared layers by passing `false` to the [payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview)'s `.Cleanup()` method.
-
 ### Dungeon Rooms
 
 Dungeon rooms live in the Game/Dungeon/Rooms folder and follow the `rmRoom<Type><Index>` naming convention, where `<Type>` is one of the five room types and `<Index>` distinguishes variants of the same type (e.g. `rmRoomLRUD1`, `rmRoomLRUD2`).
