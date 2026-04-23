@@ -157,13 +157,13 @@ Generate = function() {
 	
 	// Find a wall with empty space above it, then spawn the player and entrance on top
 	with (GetFreeWall(_walls)) {
-		// Spawn the player centered horizontally on top of the wall
 		var _x = mean(bbox_left, bbox_right);
+		
+		// Spawn the player centered horizontally on top of the wall
 		instance_create_layer(_x, bbox_top, "Player", objPlayer);
 		
 		// Spawn the entrance one tile above the wall
-		var _y = bbox_top - TILE_SIZE;
-		instance_create_layer(bbox_left, _y, "Walls", objEntrance);
+		instance_create_layer(_x, bbox_top, "Walls", objEntrance);
 	}
 	
 	#endregion
@@ -177,8 +177,8 @@ Generate = function() {
 	
 	// Find the lowest wall with empty space above it, then spawn the exit one tile above it
 	with (GetFreeWall(_walls)) {
-		var _y = bbox_top - TILE_SIZE;
-		instance_create_layer(bbox_left, _y, "Walls", objExit);
+		var _x = mean(bbox_left, bbox_right);
+		instance_create_layer(_x, bbox_top, "Walls", objExit);
 	}
 	
 	#endregion
