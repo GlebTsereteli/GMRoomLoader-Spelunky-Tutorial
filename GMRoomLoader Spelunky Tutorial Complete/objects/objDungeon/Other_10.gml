@@ -199,10 +199,10 @@ Generate = function() {
 	// Skip walls that are blocked from above
 	with (objWall) {
 		if (random(100) > other.coinChance) continue;
-		if (place_meeting(x, y - 1, other.blockers)) continue;
+		if (place_meeting(x, bbox_top - 1, other.blockers)) continue;
 		
 		var _x = mean(bbox_left, bbox_right);
-		var _y = y - (TILE_SIZE / 2);
+		var _y = bbox_top - (TILE_SIZE / 2);
 		instance_create_layer(_x, _y, "Coins", objCoin);
 	}
 	
@@ -216,7 +216,7 @@ Generate = function() {
 GetFreeWall = function(_walls) {
 	for (var _i = 0; _i < array_length(_walls); _i++) {
 		with (_walls[_i]) {
-			if (not place_meeting(x, y - 1, other.blockers)) {
+			if (not place_meeting(x, bbox_top - 1, other.blockers)) {
 				return id;
 			}
 		}
