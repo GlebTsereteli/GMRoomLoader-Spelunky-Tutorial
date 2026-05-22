@@ -74,6 +74,14 @@ function RoomLoaderPayload(_room) constructor {
 	#endregion
 	#region Getters
 	
+	/// Returns the axis-aligned bounding box of the loaded room as a struct with x1, y1 (top-left) and x2, y2 (bottom-right) coordinates.
+	/// 
+	/// @returns {Struct}
+	/// @self RoomLoaderPayload
+	static GetBbox = function() {
+	    return __bbox;
+	};
+	
 	/// Returns the ID of the created layer matching the given name if found, or undefined if not found.
 	/// 
 	/// @param {String} name The layer name to search for.
@@ -105,7 +113,7 @@ function RoomLoaderPayload(_room) constructor {
 	
 	/// Returns an array of created instances, optionally filtered by object.
 	/// 
-	/// @param {Asset.GMObject} object Object to filter by. If provided, only instances of this object will be returned. [Default: undefined (no filter)]
+	/// @param {Asset.GMObject} object The object to filter by. If provided, only instances of this object will be returned. [Default: undefined (no filter)]
 	/// 
 	/// @returns {Array<Id.Instance>}
 	/// @self RoomLoaderPayload
@@ -244,6 +252,36 @@ function RoomLoaderPayload(_room) constructor {
 	};
 	
 	#endregion
+	#region Status
+	
+	/// Returns whether the loaded room's bounding box overlaps the given camera's view (true) or not (false).
+	/// Positive padding expands the view bounds outward, negative padding shrinks them inward.
+	/// NOTE: Does not account for camera rotation.
+	/// 
+	/// @param {Id.Camera} camera The camera to check against.
+	/// @param {Real} padding The padding to apply to the view bounds. [Default: 0]
+	/// 
+	/// @returns {Bool}
+	/// @self RoomLoaderPayload
+	static IsInView = function(_camera, _pad = 0) {
+	    var _x = camera_get_view_x(_camera) - _pad;
+	    var _y = camera_get_view_y(_camera) - _pad;
+	    var _w = camera_get_view_width(_camera) + (_pad * 2);
+	    var _h = camera_get_view_height(_camera) + (_pad * 2);
+	    var _result = rectangle_in_rectangle(__bbox.x1, __bbox.y1, __bbox.x2, __bbox.y2, _x, _y, _x + _w, _y + _h);
+		
+	    return (_result > 0);
+	};
+	
+	/// Returns whether the payload has been cleaned up (true) or not (false).
+	/// 
+	/// @returns {Bool}
+	/// @self RoomLoaderPayload
+	static IsCleanedUp = function() {
+	    return __cleanedUp;
+	};
+	
+	#endregion
 	#region Cleanup
 	
 	/// Destroys all created layers and elements.
@@ -335,6 +373,8 @@ function RoomLoaderPayload(_room) constructor {
 	static __messagePrefix = "Payload";
 	
 	__room = _room;
+	__bbox = undefined;
+	
 	__layers = new __Container(layer_destroy);
 	__instances = new __Instances();
 	__tilemaps = new __Container(layer_tilemap_destroy);

@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"RoomLoaderMain",
+  "%Name":"RoomLoader",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"RoomLoaderMain",
+  "name":"RoomLoader",
   "parent":{
     "name":"01 Public",
     "path":"folders/GMRoomLoader/01 Public.yy",
