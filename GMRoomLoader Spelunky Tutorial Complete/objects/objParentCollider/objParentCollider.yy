@@ -29,5 +29,8 @@
   "solid":false,
   "spriteId":null,
   "spriteMaskId":null,
+  "tags":[
+    "Blocker",
+  ],
   "visible":true,
 }

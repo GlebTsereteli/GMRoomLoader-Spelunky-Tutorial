@@ -37,8 +37,5 @@
     "path":"sprites/sprWall/sprWall.yy",
   },
   "spriteMaskId":null,
-  "tags":[
-    "Blocker",
-  ],
   "visible":true,
 }
