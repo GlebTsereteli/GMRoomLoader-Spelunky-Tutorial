@@ -10,6 +10,3 @@ camera = view_camera[0];
 
 // Toggled with C to switch Refresh() between focusing on the dungeon and following the player
 followingPlayer = false; 
-
-// Start by focusing on the dungeon
-FocusOnDungeon();

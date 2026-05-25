@@ -22,6 +22,9 @@ FocusOnDungeon = function() {
 /// @desc Track the player at 1:1 zoom, clamped to the dungeon bounds so the camera never leaves it.
 /// @param {Bool} snap Whether to snap to the target position instantly instead of smoothing. [Default: false]
 FollowPlayer = function(_snap = false) {
+	// Don't try to follow the player if it doesn't exist
+	if (not instance_exists(objPlayer)) return;
+	
 	camera_set_view_size(camera, RESOLUTION_WIDTH, RESOLUTION_HEIGHT);
 	
 	var _width = camera_get_view_width(camera);
