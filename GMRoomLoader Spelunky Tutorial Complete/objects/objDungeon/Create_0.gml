@@ -15,7 +15,7 @@ width = undefined; // Dungeon width in pixels
 height = undefined; // Dungeon height in pixels
 RefreshDimensions(); // Calculate width/height from cols/rows
 
-rooms = undefined; // 2D array of room data structs, indexed [col][row]. Populated by Generate()
+rooms = undefined; // 2D array of objRoom instances, indexed [col][row]. Populated by Generate()
 
 // Group room assets by type, pulled from asset tags ("RoomLR", "RoomLRU", etc.).
 // New room variations can be added just by tagging them

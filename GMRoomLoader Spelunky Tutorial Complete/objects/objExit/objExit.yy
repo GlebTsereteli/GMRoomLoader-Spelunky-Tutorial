@@ -33,8 +33,8 @@
   },
   "spriteMaskId":null,
   "tags":[
-    "Spawnable",
     "Blocker",
+    "Spawnable",
   ],
   "visible":true,
 }

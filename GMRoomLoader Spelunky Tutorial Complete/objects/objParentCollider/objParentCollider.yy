@@ -31,6 +31,7 @@
   "spriteMaskId":null,
   "tags":[
     "Blocker",
+    "Spawnable",
   ],
   "visible":true,
 }

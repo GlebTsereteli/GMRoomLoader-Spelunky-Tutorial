@@ -35,8 +35,5 @@
     "path":"sprites/sprBorder/sprBorder.yy",
   },
   "spriteMaskId":null,
-  "tags":[
-    "Spawnable",
-  ],
   "visible":true,
 }

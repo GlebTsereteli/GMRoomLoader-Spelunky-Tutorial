@@ -24,21 +24,21 @@ Generate = function() {
 	}
 	
 	#endregion
-	#region Initialize a 2D grid of room data
+	#region Initialize a 2D grid of room objects
 	
-	// Every cell starts as a decorative Side room. The main path generator below overwrites
-	// the cells it walks through with connected room types (LR, LRU, LRD, LRUD)
 	rooms = array_create(cols);
 	for (var _col = 0; _col < cols; _col++) {
 		rooms[_col] = array_create(rows);
 		for (var _row = 0; _row < rows; _row++) {
-			rooms[_col][_row] = {
+			var _x = _col * ROOM_WIDTH;
+			var _y = _row * ROOM_HEIGHT;
+			rooms[_col][_row] = instance_create_depth(_x, _y, 0, objRoom, {
 				type: ROOM_SIDE,
 				asset: GetRandomRoom(ROOM_SIDE),
 				col: _col,
 				row: _row,
 				payload: undefined,
-			};
+			});
 		}
 	}
 	
@@ -123,29 +123,24 @@ Generate = function() {
 	// without needing to create separate variants.
 	// Mirroring shifts the anchor by ROOM_WIDTH, and flipping LRUD rooms shifts it by ROOM_HEIGHT,
 	// because the transform pivots around the top-left origin
-	for (var _col = 0; _col < cols; _col++) {
-		for (var _row = 0; _row < rows; _row++) {
-			with (rooms[_col][_row]) {
-				// Calculate position
-				var _x = _col * ROOM_WIDTH;
-				var _y = _row * ROOM_HEIGHT;
-				
-				// 50% chance to mirror any room horizontally
-				if (choose(true, false)) {
-					_x += ROOM_WIDTH;
-					RoomLoader.Mirror(); // @GMRoomLoader
-				}
-				
-				// 50% chance to flip LRUD rooms vertically
-				if ((type == ROOM_LRUD) and choose(true, false)) {
-					_y += ROOM_HEIGHT;
-					RoomLoader.Flip(); // @GMRoomLoader
-				}
-				
-				// Load room and store payload to clean up later
-				payload = RoomLoader.Load(asset, _x, _y); // @GMRoomLoader
-			}
+	with (objRoom) {
+		var _x = x;
+		var _y = y;
+		
+		// 50% chance to mirror any room horizontally
+		if (choose(true, false)) {
+			_x += ROOM_WIDTH;
+			RoomLoader.Mirror(); // @GMRoomLoader
 		}
+		
+		// 50% chance to flip LRUD rooms vertically
+		if ((type == ROOM_LRUD) and choose(true, false)) {
+			_y += ROOM_HEIGHT;
+			RoomLoader.Flip(); // @GMRoomLoader
+		}
+		
+		// Load room and store payload for cleanup and wall spawning
+		payload = RoomLoader.Load(asset, _x, _y); // @GMRoomLoader
 	}
 	
 	#endregion
@@ -209,6 +204,25 @@ Generate = function() {
 	#endregion
 };
 
+/// @desc Cleans up the current dungeon, generates a new one, and reframes the camera.
+Regenerate = function() {
+	Cleanup();
+	Generate();
+	objCamera.Refresh();
+};
+
+/// @desc Destroys the current dungeon: unloads each room's payload, destroys room instances, and all spawnables.
+Cleanup = function() {
+	with (objRoom) {
+		payload.Cleanup();
+		instance_destroy();
+	}
+	
+	array_foreach(spawnables, function(_object) {
+		instance_destroy(_object);
+	});
+};
+
 /// @desc Returns the first wall in the given array with empty space directly above it, or noone if none exist.
 /// Used to find valid spawn spots for the player, entrance, and exit.
 /// @param {Array<Id.Instance>} walls The array of wall instances to check.
@@ -225,40 +239,18 @@ GetFreeWall = function(_walls) {
 	return noone;
 };
 
-/// @desc Returns a random room asset of the given type.
-/// @param {String} type The room type constant (ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE).
-/// @returns {Asset.GMRoom}
-GetRandomRoom = function(_type) {
-	var _rooms = assets[$ _type];
-	return _rooms[irandom(array_length(_rooms) - 1)];
-};
-
-/// @desc Cleans up the current dungeon, generates a new one, and reframes the camera.
-Regenerate = function() {
-	Cleanup();
-	Generate();
-	objCamera.Refresh();
-};
-
 /// @desc Recalculates the dungeon's pixel width and height from cols and rows.
 RefreshDimensions = function() {
 	width = cols * ROOM_WIDTH;
 	height = rows * ROOM_HEIGHT;
 };
 
-/// @desc Destroys the current dungeon: unloads each room's payload (keeping shared layers alive) and destroys all spawnables.
-Cleanup = function() {
-	// Clean up each loaded room's payload
-	for (var _col = 0; _col < cols; _col++) {
-		for (var _row = 0; _row < rows; _row++) {
-			rooms[_col][_row].payload.Cleanup(); // @GMRoomLoader
-		}
-	}
-	
-	// Destroy spawnables
-	array_foreach(spawnables, function(_object) {
-		instance_destroy(_object);
-	});
+/// @desc Returns a random room asset of the given type.
+/// @param {String} type The room type constant (ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE).
+/// @returns {Asset.GMRoom}
+GetRandomRoom = function(_type) {
+	var _rooms = assets[$ _type];
+	return _rooms[irandom(array_length(_rooms) - 1)];
 };
 
 /// @desc Toggles the debug overlay view with live-editable config sliders and visual toggles.

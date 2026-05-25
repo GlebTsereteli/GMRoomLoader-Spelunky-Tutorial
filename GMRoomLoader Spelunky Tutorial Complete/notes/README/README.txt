@@ -1,3 +1,4 @@
+
 # GMRoomLoader Spelunky Tutorial: Complete
 
 ## Intro
@@ -24,7 +25,7 @@ Below you'll find an overview of how the project is structured.
 - `scrConstants`. Defines macro constants related to dungeon generation.
 
 ### Core Objects
-- `objDungeon`. The generation controller. Owns the grid of rooms, the main path, and handles the full generation and cleanup lifecycle.
+- `objDungeon`. The generation controller. Owns the grid of rooms and the main path, and handles the full generation and cleanup lifecycle.
 - `objCamera`. Handles camera framing. Has two modes toggled with **C**: zoomed-out dungeon overview, and standard player following with dungeon-bound clamping.
 - `objPlayer`. Platformer movement, collision, and animation, plus a coin counter HUD.
 
@@ -44,7 +45,7 @@ Below you'll find an overview of how the project is structured.
 The dungeon is generated in a few distinct stages, each handled in its own region inside `objDungeon`'s `Generate()` method:
 
 1. **Border**. Solid blocks wrap the entire dungeon so the player can't escape through room openings that land on the outer edges.
-2. **Room grid**. A 2D array of room data structs is initialized, with every cell defaulting to a decorative Side room (off the main path).
+2. **Room grid**. A 2D array of `objRoom` instances is initialized, with every cell defaulting to a decorative Side room (off the main path).
 3. **Main path**. A snaking walk carves the main path from the top row to the bottom. On each row, the algorithm picks a random entry column and exit column, walks horizontally between them, and drops into the next row. Rooms along the path are reassigned to connected types based on their openings:
     - `ROOM_LR`: horizontal corridor room (openings on left and right).
     - `ROOM_LRU`: path enters from above (openings on left, right, up).
@@ -61,11 +62,11 @@ Room variations and object categories are discovered via asset tags (`RoomLR`, `
 ### GMRoomLoader Usage
 
 This project uses the following GMRoomLoader features. All relevant lines in the codebase are marked with `// @GMRoomLoader` comments.
-- [RoomLoader.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load) loads each dungeon room into the world and returns a [Payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview) stored per room for cleanup later.
+- [RoomLoader.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load) loads each dungeon room into the world and returns a [Payload](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview) stored per room to find walls for player and exit spawning.
 - [RoomLoader.Mirror()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#mirror) and [RoomLoader.Flip()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#flip) are applied randomly when loading to add visual variety without needing to create separate room variants.
 - [payload.GetInstances(objWall)](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstances) retrieves the wall instances from the first and last path rooms to find valid spawn positions for the player, entrance, and exit.
 - [payload.Cleanup()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/cleanup#cleanup-1) unloads each room's contents when the dungeon regenerates.
-- The [ROOMLOADER_MERGE_LAYERS](https://glebtsereteli.github.io/GMRoomLoader/pages/api/config#roomloader-merge-layers) configuration macro is set to `true` so that the `Walls` and `Spikes` layers are shared between the host room and all loaded rooms, keeping layer depths consistent across every load.
+- The [ROOMLOADER_MERGE_LAYERS](https://glebtsereteli.github.io/GMRoomLoader/pages/api/config#roomloader-merge-layers) configuration macro is set to `true` so that loaded room layers merge into the host room's existing layers, preserving depth ordering and layer effects, and ensuring loaded content always lands on the same named layers as the host room.
 
 ### Main Room & Layers
 

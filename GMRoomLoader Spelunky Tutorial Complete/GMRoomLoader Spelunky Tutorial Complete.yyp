@@ -68,6 +68,7 @@
     {"id":{"name":"objExit","path":"objects/objExit/objExit.yy",},},
     {"id":{"name":"objParentCollider","path":"objects/objParentCollider/objParentCollider.yy",},},
     {"id":{"name":"objPlayer","path":"objects/objPlayer/objPlayer.yy",},},
+    {"id":{"name":"objRoom","path":"objects/objRoom/objRoom.yy",},},
     {"id":{"name":"objSpike","path":"objects/objSpike/objSpike.yy",},},
     {"id":{"name":"objWall","path":"objects/objWall/objWall.yy",},},
     {"id":{"name":"rmGame","path":"rooms/rmGame/rmGame.yy",},},
