@@ -73,10 +73,11 @@ This project uses the following GMRoomLoader features. All relevant lines in the
 `rmGame` is the main room we start in. It's where `objDungeon` lives and where we load the contents of other rooms into, acting as the host room.
 
 It has the following layers:
-- **Control**. Holds the `objDungeon` controller.
+- **Control**. Holds the `objDungeon dungeon controller and `objCamera` objects.
 - **Player**. Holds the `objPlayer` player object.
 - **Coins**. Holds programmatically spawned instances of `objCoin`.
 - **Spikes**. Holds instances of `objSpike` loaded via GMRoomLoader.
+- **Decor**. Holds decorative sprites placed in loaded rooms.
 - **Walls**. Holds programmatically spawned `objBorder` instances and `objWall` instances from rooms loaded via GMRoomLoader.
 - **BackgroundPattern** and **BackgroundFill**. Used for the background pattern and fill respectively.
 
