@@ -9,7 +9,7 @@ event_user(0);
 cols = 4; // Dungeon width in rooms
 rows = 4; // Dungeon height in rooms
 coinChance = 20; // Percentage from 0 to 100
-spikeChance = 30; // Percentage from 0 to 100
+spikeChance = 25; // Percentage from 0 to 100
 
 width = undefined; // Dungeon width in pixels
 height = undefined; // Dungeon height in pixels

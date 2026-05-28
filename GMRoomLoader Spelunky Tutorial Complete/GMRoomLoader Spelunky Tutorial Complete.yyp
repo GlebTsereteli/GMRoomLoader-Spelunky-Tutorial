@@ -17,6 +17,7 @@
     {"$GMFolder":"","%Name":"Wall","folderPath":"folders/Game/Dungeon/Colliders/Wall.yy","name":"Wall","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Contents","folderPath":"folders/Game/Dungeon/Contents.yy","name":"Contents","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Coin","folderPath":"folders/Game/Dungeon/Contents/Coin.yy","name":"Coin","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Decor","folderPath":"folders/Game/Dungeon/Contents/Decor.yy","name":"Decor","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Entrance","folderPath":"folders/Game/Dungeon/Contents/Entrance.yy","name":"Entrance","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Exit","folderPath":"folders/Game/Dungeon/Contents/Exit.yy","name":"Exit","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Spike","folderPath":"folders/Game/Dungeon/Contents/Spike.yy","name":"Spike","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -34,7 +35,6 @@
     {"$GMFolder":"","%Name":"Data","folderPath":"folders/GMRoomLoader/(System)/Data.yy","name":"Data","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Layers","folderPath":"folders/GMRoomLoader/(System)/Data/Layers.yy","name":"Layers","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Debug View","folderPath":"folders/GMRoomLoader/(System)/Debug View.yy","name":"Debug View","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Decor","folderPath":"folders/Game/Dungeon/Contents/Decor.yy","name":"Decor","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[
     {"link":"io.gamemaker.sdfshaders-1.0.0","name":"io.gamemaker.sdfshaders-1.0.0","path":"io.gamemaker.sdfshaders-1.0.0.yyp",},
@@ -55,7 +55,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.15",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"GMRoomLoader Spelunky Tutorial Complete",
   "resources":[
