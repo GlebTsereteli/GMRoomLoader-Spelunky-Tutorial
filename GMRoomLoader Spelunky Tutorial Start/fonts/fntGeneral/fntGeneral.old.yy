@@ -536,8 +536,8 @@
   "maintainGms1Font":false,
   "name":"fntGeneral",
   "parent":{
-    "name":"Game",
-    "path":"folders/Game.yy",
+    "name":"Other Assets",
+    "path":"folders/Game/Other Assets.yy",
   },
   "pointRounding":0,
   "ranges":[
