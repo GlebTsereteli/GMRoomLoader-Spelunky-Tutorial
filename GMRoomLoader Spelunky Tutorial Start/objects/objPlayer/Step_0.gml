@@ -60,17 +60,3 @@ else {
 }
 
 #endregion
-#region Interactions
-
-// Press E while overlapping the exit to regenerate the dungeon
-if (keyboard_check_pressed(ord("E")) and place_meeting(x, y, objExit)) {
-	objDungeon.Regenerate();
-}
-
-// Debug-only: press T to teleport to the mouse cursor, handy for testing specific rooms
-if (keyboard_check_pressed(ord("T"))) {
-	x = mouse_x;
-	y = mouse_y;
-}
-
-#endregion
