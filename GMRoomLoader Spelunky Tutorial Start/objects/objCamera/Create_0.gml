@@ -9,7 +9,8 @@ view_enabled[0] = true;
 camera = view_camera[0];
 
 // Toggled with C to switch Refresh() between focusing on the dungeon and following the player
-followingPlayer = true; 
+followingPlayer = instance_exists(objPlayer); 
 
-dungeon_width = instance_exists(objDungeon) ? objDungeon.width : room_width;
-dungeon_height = instance_exists(objDungeon) ? objDungeon.height : room_height;
+// Initialized in the Room Start Event
+dungeon_width =  0;  
+dungeon_height =  0; 
