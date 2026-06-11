@@ -36,9 +36,9 @@
     {"name":"inst_77CBFE9B","path":"rooms/rmLRU05/rmLRU05.yy",},
     {"name":"inst_6FB4D585","path":"rooms/rmLRU05/rmLRU05.yy",},
     {"name":"inst_63C8C81D","path":"rooms/rmLRU05/rmLRU05.yy",},
-    {"name":"inst_4F4AE6C","path":"rooms/rmLRU05/rmLRU05.yy",},
     {"name":"inst_3F73AE87","path":"rooms/rmLRU05/rmLRU05.yy",},
     {"name":"inst_6D84C7E0","path":"rooms/rmLRU05/rmLRU05.yy",},
+    {"name":"inst_4F4AE6C","path":"rooms/rmLRU05/rmLRU05.yy",},
   ],
   "isDnd":false,
   "layers":[
