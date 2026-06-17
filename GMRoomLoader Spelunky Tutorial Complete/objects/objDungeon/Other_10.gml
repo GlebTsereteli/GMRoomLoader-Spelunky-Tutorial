@@ -263,7 +263,7 @@ ToggleDebugView = function() {
 			dbg_view_delete(debug.view);
 		}
 		
-		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 245);
+		debug.view = dbg_view("Dungeon", true, 10, 29, 400, 485);
 		
 		dbg_section("Configuration"); {
 			dbg_slider_int(ref_create(debug, "cols"), 2, 10, "Columns");
@@ -273,9 +273,23 @@ ToggleDebugView = function() {
 			dbg_slider_int(ref_create(debug, "spikeChance"), 0, 100, "Spike Chance"); dbg_same_line(); dbg_text("%");
 		}
 		dbg_section("Debug Visuals"); {
-			dbg_checkbox(ref_create(debug, "gridVisible"), "Grid (1)");
-			dbg_checkbox(ref_create(debug, "pathVisible"), "Path (2)");
-			dbg_checkbox(ref_create(debug, "roomNamesVisible"), "Room Names (3)");
+			dbg_checkbox(ref_create(debug, "gridVisible"), "Grid");
+			dbg_checkbox(ref_create(debug, "pathVisible"), "Path");
+			dbg_checkbox(ref_create(debug, "roomNamesVisible"), "Room Names");
+		}
+		dbg_section("Controls"); {
+			dbg_text_separator("General");
+				dbg_text("[F1]: Toggle the debug controls window");
+				dbg_text("[R]: Regenerate the dungeon");
+				dbg_text("[1]: Toggle debug grid drawing");
+				dbg_text("[2]: Toggle debug path drawing");
+				dbg_text("[3]: Toggle debug room names drawing");
+				dbg_text("[C]: Toggle Dungeon Overview/Player Follow camera");
+			dbg_text_separator("Player");
+				dbg_text("[A/D]: Move left/right");
+				dbg_text("[Space]: Jump");
+				dbg_text("[E]: Exit (when touching objExit)");
+				dbg_text("[T]: Debug teleport to mouse");
 		}
 	}
 };

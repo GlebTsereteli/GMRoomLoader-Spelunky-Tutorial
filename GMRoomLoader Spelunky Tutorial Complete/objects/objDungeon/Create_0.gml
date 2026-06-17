@@ -55,3 +55,6 @@ array_foreach(debug.trackedVarNames, function(_varName) {
 
 // Start by generating the dungeon
 Generate();
+
+// Show debug controls panel
+ToggleDebugView();
