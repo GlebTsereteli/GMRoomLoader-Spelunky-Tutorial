@@ -75,7 +75,7 @@
   "name":"rmLRUD04",
   "parent":{
     "name":"04 Left Right Up Down",
-    "path":"folders/_Pretend These Don't Exist/Rooms/04 Left Right Up Down.yy",
+    "path":"folders/_Pretend This Folder Doesnt Exist/Rooms/04 Left Right Up Down.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

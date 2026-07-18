@@ -29,5 +29,9 @@
   "solid":false,
   "spriteId":null,
   "spriteMaskId":null,
+  "tags":[
+    "Blocker",
+    "Spawnable",
+  ],
   "visible":true,
 }
