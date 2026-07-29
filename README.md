@@ -17,8 +17,8 @@ The dungeon generates by carving a snaking path from top to bottom, filling each
 
 ## Projects
 
-- **Starter Project**. The platformer foundation with movement, collision, and camera, and a set of preset dungeon rooms and assets ready to be loaded. Dungeon generation and GMRoomLoader aren't wired up yet, so start here to follow along with the video.
-- **Completed Project**. The finished result: dungeon generation, GMRoomLoader integration, and all mechanics in place with the full codebase commented. Also includes a control panel to play with generation parameters live.
+- [Starter Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Start.yyz). The platformer foundation with movement, collision and camera, plus a set of preset dungeon rooms and assets ready to be loaded. Dungeon generation and GMRoomLoader aren't wired up yet. Start here to follow along with the video.
+- [Completed Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Complete.yyz). The finished result: dungeon generation, GMRoomLoader integration, and all mechanics in place with the full codebase commented. Also includes a control panel to play with generation parameters live.
 
 Each project has its own README with a breakdown of its objects, structure, and controls.
 
