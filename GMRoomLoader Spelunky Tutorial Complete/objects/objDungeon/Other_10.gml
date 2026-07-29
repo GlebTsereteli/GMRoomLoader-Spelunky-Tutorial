@@ -1,5 +1,7 @@
 /// @desc Methods
 
+#region Core
+
 /// @desc Builds a full dungeon: a bordered grid of rooms with a snaking main path from top to bottom,
 /// populated with a player, exit, spikes, and coins.
 Generate = function() {
@@ -50,13 +52,13 @@ Generate = function() {
 	// then drop down into the next row. Rooms along this walk get assigned
 	// the correct type (LR, LRU, LRD, LRUD) based on which openings they need
 	
-	// Track path rooms for spawning player and entrance/exit doors
+	// Track path rooms for spawning player and entrance/exit
 	var _pathRooms = [];
 	
 	// Pick a random column to start from on the first row
 	var _entryCol = irandom(cols - 1);
 	
-	// Track the previous room asset used to not repeat the same room twice
+	// Track the previous room asset so it isn't picked twice in a row
 	var _prevAsset = undefined;
 	
 	// Reset the debug path overlay for this generation
@@ -211,6 +213,12 @@ Regenerate = function() {
 	objCamera.Refresh();
 };
 
+/// @desc Recalculates the dungeon's pixel width and height from cols and rows.
+RefreshDimensions = function() {
+	width = cols * ROOM_WIDTH;
+	height = rows * ROOM_HEIGHT;
+};
+
 /// @desc Destroys the current dungeon: unloads each room's payload, destroys room instances, and all spawnables.
 Cleanup = function() {
 	with (objRoom) {
@@ -221,6 +229,17 @@ Cleanup = function() {
 	array_foreach(spawnables, function(_object) {
 		instance_destroy(_object);
 	});
+};
+
+#endregion
+#region Getters
+
+/// @desc Returns a random room asset of the given type.
+/// @param {String} type The room type constant (ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE).
+/// @returns {Asset.GMRoom}
+GetRandomRoom = function(_type) {
+	var _rooms = assets[$ _type];
+	return _rooms[irandom(array_length(_rooms) - 1)];
 };
 
 /// @desc Returns the first wall in the given array with empty space directly above it, or noone if none exist.
@@ -239,19 +258,9 @@ GetFreeWall = function(_walls) {
 	return noone;
 };
 
-/// @desc Recalculates the dungeon's pixel width and height from cols and rows.
-RefreshDimensions = function() {
-	width = cols * ROOM_WIDTH;
-	height = rows * ROOM_HEIGHT;
-};
 
-/// @desc Returns a random room asset of the given type.
-/// @param {String} type The room type constant (ROOM_LR, ROOM_LRU, ROOM_LRD, ROOM_LRUD, ROOM_SIDE).
-/// @returns {Asset.GMRoom}
-GetRandomRoom = function(_type) {
-	var _rooms = assets[$ _type];
-	return _rooms[irandom(array_length(_rooms) - 1)];
-};
+#endregion
+#region Debug
 
 /// @desc Toggles the debug overlay view with live-editable config sliders and visual toggles.
 ToggleDebugView = function() {
@@ -293,3 +302,5 @@ ToggleDebugView = function() {
 		}
 	}
 };
+
+#endregion

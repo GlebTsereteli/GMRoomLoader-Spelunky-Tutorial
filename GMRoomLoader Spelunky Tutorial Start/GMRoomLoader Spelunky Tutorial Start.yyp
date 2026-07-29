@@ -53,6 +53,7 @@
   "name":"GMRoomLoader Spelunky Tutorial Start",
   "resources":[
     {"id":{"name":"fntGeneral","path":"fonts/fntGeneral/fntGeneral.yy",},},
+    {"id":{"name":"README","path":"notes/README/README.yy",},},
     {"id":{"name":"objBorder","path":"objects/objBorder/objBorder.yy",},},
     {"id":{"name":"objCamera","path":"objects/objCamera/objCamera.yy",},},
     {"id":{"name":"objCoin","path":"objects/objCoin/objCoin.yy",},},

@@ -4,8 +4,8 @@
 FocusOnDungeon = function() {
 	// Pad the dungeon bounds so the camera doesn't sit flush against the border
 	var _pad = TILE_SIZE * 2;
-	var _paddedWidth = dungeon_width + (_pad * 2);
-	var _paddedHeight = dungeon_height + (_pad * 2);
+	var _paddedWidth = dungeonWidth + (_pad * 2);
+	var _paddedHeight = dungeonHeight + (_pad * 2);
 	
 	// Pick the zoom that fits the larger axis
 	var _zoom = max(_paddedWidth / RESOLUTION_WIDTH, _paddedHeight / RESOLUTION_HEIGHT);
@@ -32,10 +32,10 @@ FollowPlayer = function(_snap = false) {
 	
 	// Grab the target player position, clamped inside the dungeon
 	var _targetX = objPlayer.x - (_width / 2);
-	_targetX = clamp(_targetX, -TILE_SIZE, dungeon_width + TILE_SIZE - _width);
+	_targetX = clamp(_targetX, -TILE_SIZE, dungeonWidth + TILE_SIZE - _width);
 	
 	var _targetY = mean(objPlayer.bbox_top, objPlayer.bbox_bottom) - (_height / 2);
-	_targetY = clamp(_targetY, -TILE_SIZE, dungeon_height + TILE_SIZE - _height);
+	_targetY = clamp(_targetY, -TILE_SIZE, dungeonHeight + TILE_SIZE - _height);
 	
 	// Lerp towards the target. The step is 1 if snapped (instant), otherwise 0.15 (smooth)
 	var _step = max(0.15, _snap);
@@ -44,12 +44,13 @@ FollowPlayer = function(_snap = false) {
 	camera_set_view_pos(camera, _x, _y);
 };
 
-/// @desc Reframes the camera on the current dungeon.
-/// Called after objDungeon's Regenerate(). Snaps if we were following the player.
+/// @desc Reframes the camera on the current dungeon: snaps to the player if following, otherwise zooms out
+/// and centers on the full dungeon.
 Refresh = function() {
 	if (followingPlayer) {
 		FollowPlayer(true);
-	}else {
+	}
+	else {
 		FocusOnDungeon();
 	}
 };

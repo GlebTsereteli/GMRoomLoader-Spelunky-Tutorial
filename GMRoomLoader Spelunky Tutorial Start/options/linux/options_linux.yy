@@ -5,7 +5,7 @@
   "option_linux_allow_fullscreen":false,
   "option_linux_disable_sandbox":false,
   "option_linux_display_cursor":true,
-  "option_linux_display_name":"GMRoomLoader Spelunky Tutorial Complete",
+  "option_linux_display_name":"GMRoomLoader Spelunky Tutorial Start",
   "option_linux_display_splash":false,
   "option_linux_enable_steam":false,
   "option_linux_homepage":"http://www.yoyogames.com",
@@ -20,7 +20,7 @@
   "option_linux_start_fullscreen":false,
   "option_linux_sync":true,
   "option_linux_texture_page":"2048x2048",
-  "option_linux_version":"1.0.0.0",
+  "option_linux_version":"2026.7.29",
   "resourceType":"GMLinuxOptions",
   "resourceVersion":"2.0",
 }

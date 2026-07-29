@@ -1,2 +1,27 @@
-# GMRoomLoader Tutorial
+# GMRoomLoader Spelunky Tutorial
 
+### ℹ️ [Watch the Tutorial](https://www.youtube.com/watch?v=gUlcha0e7Hg) | [Download the Starter Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Start.yyz) | [Download the Completed Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Complete.yyz)
+
+> Built in GameMaker LTS 2026: `IDE v2026.0.0.16`, `Runtime v2026.0.0.23`.
+
+## Welcome!
+
+This repo holds the Starter and Completed GameMaker projects for the Spelunky-style procedural dungeon tutorial, powered by [GMRoomLoader](https://github.com/glebtsereteli/GMRoomLoader).
+
+The dungeon generates by carving a snaking path from top to bottom, filling each cell with a matching room variant loaded via GMRoomLoader. Rooms are hand-crafted but placed procedurally, with random mirroring/flipping for variety, hazards thinned out, and coins placed programmatically.
+
+[GIF]
+
+## Projects
+
+- **Starter Project**. The platformer foundation with movement, collision, and camera, and a set of preset dungeon rooms and assets ready to be loaded. Dungeon generation and GMRoomLoader aren't wired up yet, so start here to follow along with the video.
+- **Completed Project**. The finished result: dungeon generation, GMRoomLoader integration, and every mechanic in place with the full codebase commented. Also includes a debug control panel to play with generation parameters live.
+
+Each project has its own README with a breakdown of its objects, structure, and controls.
+
+## Credits
+
+- [Tutorial video](https://www.youtube.com/watch?v=gUlcha0e7Hg) by [Pixelated Pope](https://www.youtube.com/@PixelatedPope/).
+- [GMRoomLoader](https://github.com/glebtsereteli/GMRoomLoader) library and tutorial codebase by [Gleb Tsereteli](https://linktr.ee/GlebTsereteli).
+- Support and organization by [GameMaker](https://gamemaker.io/).
+- Graphics by [Kenney](https://kenney.nl/): [Platformer Pack](https://kenney.nl/assets/new-platformer-pack) and [Pattern Pack](https://kenney.nl/assets/pattern-pack).

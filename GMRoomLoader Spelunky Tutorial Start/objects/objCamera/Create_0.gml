@@ -12,5 +12,5 @@ camera = view_camera[0];
 followingPlayer = instance_exists(objPlayer); 
 
 // Initialized in the Room Start Event
-dungeon_width =  0;  
-dungeon_height =  0; 
+dungeonWidth = 0;  
+dungeonHeight = 0;

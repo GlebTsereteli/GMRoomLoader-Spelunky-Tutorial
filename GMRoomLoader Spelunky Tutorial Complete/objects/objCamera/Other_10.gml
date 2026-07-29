@@ -44,8 +44,8 @@ FollowPlayer = function(_snap = false) {
 	camera_set_view_pos(camera, _x, _y);
 };
 
-/// @desc Reframes the camera on the current dungeon.
-/// Called after objDungeon's Regenerate(). Snaps if we were following the player.
+/// @desc Reframes the camera on the current dungeon: snaps to the player if following, otherwise zooms out
+/// and centers on the full dungeon.
 Refresh = function() {
 	if (followingPlayer) {
 		FollowPlayer(true);

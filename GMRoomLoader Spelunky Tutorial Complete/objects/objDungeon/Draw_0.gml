@@ -1,4 +1,4 @@
-/// @desc Draw debug
+/// @desc Debug drawing
 
 // Grid. Draw vertical and horizontal lines between each row and column
 if (debug.gridVisible) {
@@ -26,13 +26,11 @@ if (debug.pathVisible) {
 
 // Room names. Draw each room's asset name in its top-left corner
 if (debug.roomNamesVisible) {
-	draw_set_font(fntGeneral);
 	var _offset = 16;
-	for (var _col = 0; _col < cols; _col++) {
-	    for (var _row = 0; _row < rows; _row++) {
-	        var _x = (_col * ROOM_WIDTH) + _offset;
-	        var _y = (_row * ROOM_HEIGHT) + _offset;
-	        draw_text(_x, _y, room_get_name(rooms[_col][_row].asset));
-	    }
+	draw_set_font(fntGeneral);
+	with (objRoom) {
+		var _x = x + _offset;
+		var _y = y + _offset;
+		draw_text(_x, _y, room_get_name(asset));
 	}
 }
