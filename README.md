@@ -1,3 +1,4 @@
+
 # GMRoomLoader Spelunky Tutorial
 
 ### ℹ️ [Watch the Tutorial](https://www.youtube.com/watch?v=gUlcha0e7Hg) | [Download the Starter Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Start.yyz) | [Download the Completed Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Complete.yyz)
@@ -10,12 +11,12 @@ This repo holds the Starter and Completed GameMaker projects for the Spelunky-st
 
 The dungeon generates by carving a snaking path from top to bottom, filling each cell with a matching room variant loaded via GMRoomLoader. Rooms are hand-crafted but placed procedurally, with random mirroring/flipping for variety, hazards thinned out, and coins placed programmatically.
 
-[GIF]
+<img width="1100" height="900" alt="generation" src="https://github.com/user-attachments/assets/edcb4a64-b45d-40c9-b7bf-b092cbf65960" />
 
 ## Projects
 
 - **Starter Project**. The platformer foundation with movement, collision, and camera, and a set of preset dungeon rooms and assets ready to be loaded. Dungeon generation and GMRoomLoader aren't wired up yet, so start here to follow along with the video.
-- **Completed Project**. The finished result: dungeon generation, GMRoomLoader integration, and every mechanic in place with the full codebase commented. Also includes a debug control panel to play with generation parameters live.
+- **Completed Project**. The finished result: dungeon generation, GMRoomLoader integration, and all mechanics in place with the full codebase commented. Also includes a control panel to play with generation parameters live.
 
 Each project has its own README with a breakdown of its objects, structure, and controls.
 
