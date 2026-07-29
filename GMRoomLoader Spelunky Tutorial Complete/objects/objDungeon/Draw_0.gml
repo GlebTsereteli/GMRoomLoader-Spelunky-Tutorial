@@ -13,7 +13,7 @@ if (debug.gridVisible) {
 	}
 }
 
-// Path. Draw a line between each pair of adjacent path points (stopping one short to avoid overflow)
+// Path. Draw a line between each pair of adjacent path points
 if (debug.pathVisible) {
 	draw_set_color(#F2C200);
 	for (var _i = 0; _i < array_length(debug.path) - 1; _i++) {

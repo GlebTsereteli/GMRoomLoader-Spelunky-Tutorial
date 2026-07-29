@@ -258,7 +258,6 @@ GetFreeWall = function(_walls) {
 	return noone;
 };
 
-
 #endregion
 #region Debug
 
