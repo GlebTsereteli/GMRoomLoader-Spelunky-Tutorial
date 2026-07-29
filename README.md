@@ -7,7 +7,9 @@
 
 ## Welcome!
 
-This repo holds the Starter and Completed GameMaker projects for the Spelunky-style procedural dungeon tutorial on the official [GameMaker YouTube channel](https://www.youtube.com/watch?v=gUlcha0e7Hg) made by [Pixelated Pope](https://www.youtube.com/@PixelatedPope/) and [Gleb Tsereteli](https://linktr.ee/GlebTsereteli), and powered by [GMRoomLoader](https://github.com/glebtsereteli/GMRoomLoader).
+This repo holds the Starter and Completed GameMaker projects for the Spelunky-style procedural dungeon tutorial on the official [GameMaker YouTube channel](https://www.youtube.com/watch?v=gUlcha0e7Hg), made by [Pixelated Pope](https://www.youtube.com/@PixelatedPope/) and [Gleb Tsereteli](https://linktr.ee/GlebTsereteli).
+
+It's powered by [GMRoomLoader](https://github.com/glebtsereteli/GMRoomLoader), an open-source library that won **Best Tool** at the [2025 GameMaker Awards](https://gamemaker.io/en/blog/gamemaker-awards-2025).
 
 The dungeon generates by carving a snaking path from top to bottom, filling each cell with a matching room variant loaded via GMRoomLoader. Rooms are hand-crafted but placed procedurally, with random mirroring/flipping for variety, hazards thinned out, and coins placed programmatically.
 
