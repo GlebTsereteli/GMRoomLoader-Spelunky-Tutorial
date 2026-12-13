@@ -3,7 +3,7 @@
 
 ### ℹ️ [Watch the Tutorial](https://www.youtube.com/watch?v=gUlcha0e7Hg) | [Download the Starter Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Start.yyz) | [Download the Completed Project](https://github.com/glebtsereteli/GMRoomLoader-Spelunky-Tutorial/releases/latest/download/GMRoomLoader.Spelunky.Tutorial.Complete.yyz)
 
-> Built in GameMaker LTS 2026: `IDE v2026.0.0.16`, `Runtime v2026.0.0.23`.
+> Built in GameMaker LTS 2026.1: `IDE v2026.1.1.34`, `Runtime v2026.1.1.30`. Using [GMRoomLoader v3.2.0](https://github.com/GlebTsereteli/GMRoomLoader/releases/tag/v3.2.0).
 
 ## Welcome!
 
